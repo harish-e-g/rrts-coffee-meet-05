@@ -146,8 +146,10 @@ button.card:hover,.lift:hover{transform:translateY(-3px);border-color:var(--teal
 .sl{position:absolute;font-size:14px;font-weight:500;transition:opacity .6s}
 .sl.pool{left:50%;top:90%;transform:translateX(-50%);color:var(--muted);opacity:1;transition-delay:.6s;white-space:nowrap}
 .in .sl.pool{opacity:0}
-.sl.t1,.sl.t2{top:72%;width:44%;text-align:center;line-height:1.35;opacity:0;transition-delay:1.9s}.sl.t1{left:2%;color:var(--tealink)}.sl.t2{right:2%;color:var(--goldink)}
-.in .sl.t1,.in .sl.t2{opacity:1}
+.sl.t1,.sl.t2,.sl.t3{top:72%;text-align:center;line-height:1.35;opacity:0;transition-delay:1.9s}.sl.t1,.sl.t2{width:36%}.sl.t1{left:6%;color:var(--tealink)}.sl.t2{right:6%;color:var(--goldink)}.sl.t3{left:42%;width:16%;color:var(--ink)}
+.pd.qc{left:50%;top:58%;background:var(--navy);color:#fff;opacity:0;transition:opacity .6s 1.9s}.in .pd.qc{opacity:1}
+.in .sl.t1,.in .sl.t2,.in .sl.t3{opacity:1}
+@media(max-width:600px){.pd{width:38px;height:38px;margin:-19px 0 0 -19px;font-size:15px}.in .pd.p1{left:10%}.in .pd.p2{left:30%}.in .pd.p3{left:70%}.in .pd.p4{left:90%}.sl.t1{left:0;width:40%}.sl.t2{right:0;width:40%}.sl.t3{left:40%;width:20%}}
 .sl.ld{left:50%;top:3%;transform:translateX(-50%);color:var(--muted);white-space:nowrap}
 .bar{display:flex;height:44px;border-radius:12px;overflow:hidden;background:var(--line)}
 .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px;font-weight:500;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1);white-space:nowrap;overflow:hidden}
@@ -157,24 +159,25 @@ button.card:hover,.lift:hover{transform:translateY(-3px);border-color:var(--teal
 </style>
 <div class="frame"><i class="glow g2"></i>
 <div class="top"><div class="logo" role="img" aria-label="Prowesstics"></div><span class="tag">01 · Team structure</span></div>
-<div class="head"><h2 class="rise">Team structure: two delivery pairs, one team lead</h2><p class="sub rise" style="--d:.08s">Agreed in October and in place since. Four engineers work as two pairs on the migration backlog, with one team lead across both. <span class="chip c-done"><span class="dot"></span>In place</span></p></div>
+<div class="head"><h2 class="rise">Team and delivery: two pairs, QC and Agile</h2><p class="sub rise" style="--d:.08s">Agreed in October and in place since. Four engineers work as two pairs on the migration backlog, with dedicated QC and one team lead across all. <span class="chip c-done"><span class="dot"></span>In place</span></p></div>
 <div class="grid split">
 <div class="card grid rise" style="gap:12px;--d:.15s">
 <h3>From one pool to two pairs</h3>
-<div class="stage" role="img" aria-label="Four engineers in one pool organised into two pairs: Marwin and Ajitha, Fleming and Dinesh, led by one team lead">
-<span class="sl ld">One team lead across both</span>
-<span class="pd lead">TL</span><span class="pd p1">M</span><span class="pd p2">A</span><span class="pd p3">F</span><span class="pd p4">D</span>
-<span class="sl pool">One shared pool</span><span class="sl t1">Pair 1<br>Marwin, Ajitha</span><span class="sl t2">Pair 2<br>Fleming, Dinesh</span>
+<div class="stage" role="img" aria-label="Four engineers organised into two pairs, Marwin and Ajitha, Fleming and Dinesh, with Esai on QC, led by one team lead">
+<span class="sl ld">One team lead across all</span>
+<span class="pd lead">TL</span><span class="pd p1">M</span><span class="pd p2">A</span><span class="pd p3">F</span><span class="pd p4">D</span><span class="pd qc">E</span>
+<span class="sl pool">One shared pool</span><span class="sl t3">QC<br>Esai</span><span class="sl t1">Pair 1<br>Marwin, Ajitha</span><span class="sl t2">Pair 2<br>Fleming, Dinesh</span>
 </div>
 </div>
 <div class="card grid rise" style="gap:16px;--d:.25s;align-content:start">
 <h3>Operating model</h3>
 <div class="ben"><span class="ic gd" data-ic="bolt"></span><p><b>Pair 1:</b> Marwin and Ajitha, on the migration backlog.</p></div>
 <div class="ben"><span class="ic" data-ic="flag"></span><p><b>Pair 2:</b> Fleming and Dinesh, on the migration backlog.</p></div>
-<div class="ben"><span class="ic nv" data-ic="users"></span><p><b>Team lead:</b> covers both pairs, single point of escalation, rebalances when priorities change.</p></div>
+<div class="ben"><span class="ic" data-ic="check"></span><p><b>QC:</b> Esai, quality control across both pairs, including the automated report testing.</p></div>
+<div class="ben"><span class="ic nv" data-ic="users"></span><p><b>Team lead:</b> covers both pairs and QC, single point of escalation, rebalances when priorities change.</p></div>
 </div>
 </div>
-<div class="take rise" style="--d:.5s"><span class="ic" data-ic="users"></span><p><b>Headcount unchanged.</b> The change is in how the four engineers are allocated.</p></div>
+<div class="take rise" style="--d:.5s"><span class="ic" data-ic="flag"></span><p><b>Delivery pace addressed through Agile:</b> sprint planning, a prioritised backlog and regular reviews. Since adoption: Sales model fully in production (13 of 13), 18 of 27 report entries switched over, RLS Phase 1 live.</p></div>
 
 </div>
 </section>
@@ -483,7 +486,7 @@ document.querySelectorAll('[data-ic]').forEach(el=>el.innerHTML=ic(el.dataset.ic
 /* presenter notes, nothing internal */
 const NOTES=[
  ["Herwin opens","Thank Andrew for the time. Agenda: progress, scope to 2 May 2027, proposed scope for May to December 2027."],
- ["Team lead, then Harish","Agreed in October, now in place. The team lead explains how the two pairs work day to day."],
+ ["Team lead, then Harish","Agreed in October, now in place. The team lead explains how the two pairs and QC work day to day, and how Agile adoption addressed delivery pace."],
  ["Team lead","Direct Lake path, RLS Phase 1, and procedures migrated: 54 in Dev, 33 in Production."],
  ["Harish","Read the bars top to bottom. Sales is complete; the remaining work is in Linehaul_Current and OperationsExcellence, plus adding reports to the app."],
  ["Herwin","Open items as you go. Harish asks: what would you need to see before you switch off the legacy path?"],

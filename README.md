@@ -7,7 +7,7 @@ Interactive presentation deck for Coffee Meet No. 05 (December 2026) between RRT
 ## What it covers
 
 1. Cover: Fabric modernisation, status, plan to 2 May and 2027 scope
-2. Team structure: two delivery pairs, one team lead
+2. Team and delivery: two pairs, QC and Agile adoption
 3. In use today: Direct Lake, row-level security, migrated stored procedures
 4. Report migration status, from the Modernization Reports status sheet
 5. Scope to complete by 2 May 2027
