@@ -128,7 +128,7 @@ button.card:hover,.lift:hover{transform:translateY(-3px);border-color:var(--teal
 </svg>
 </div>
 <div class="who rise" style="--d:.3s">
-<span><b>Andrew Drumm</b>RRTS</span><span><b>Herwin Rayen</b>Prowesstics</span><span><b>Berwin</b>Prowesstics</span><span><b>Harish E G</b>Prowesstics</span>
+<span><b>Andrew Drumm</b>RRTS</span><span><b>Herwin Rayen</b>Prowesstics</span><span><b>Harish E G</b>Prowesstics</span>
 </div>
 </div>
 </section>
@@ -193,9 +193,9 @@ button.card:hover,.lift:hover{transform:translateY(-3px);border-color:var(--teal
 <div class="grid split">
 <div class="card grid rise" style="gap:12px;--d:.15s">
 <h3>From one pool to two teams</h3>
-<div class="stage" role="img" aria-label="Four engineers in one pool split into two teams: Marwin and Fleming on modernisation, Ajitha and Dinesh on run and ad hoc, led by Berwin">
-<span class="sl ld">Berwin leads both</span>
-<span class="pd lead">B</span><span class="pd p1">M</span><span class="pd p2">F</span><span class="pd p3">A</span><span class="pd p4">D</span>
+<div class="stage" role="img" aria-label="Four engineers in one pool split into two teams: Marwin and Fleming on modernisation, Ajitha and Dinesh on run and ad hoc, led by one team lead">
+<span class="sl ld">One team lead across both</span>
+<span class="pd lead">TL</span><span class="pd p1">M</span><span class="pd p2">F</span><span class="pd p3">A</span><span class="pd p4">D</span>
 <span class="sl pool">One shared pool</span><span class="sl t1">Modernise<br>Marwin, Fleming</span><span class="sl t2">Run and ad hoc<br>Ajitha, Dinesh</span>
 </div>
 </div>
@@ -203,7 +203,7 @@ button.card:hover,.lift:hover{transform:translateY(-3px);border-color:var(--teal
 <h3>What this changes for RRTS</h3>
 <div class="ben"><span class="ic gd" data-ic="bolt"></span><p><b>Every ad hoc request has an owner.</b> Production issues and requests go straight to a dedicated pair, without pulling the roadmap off course.</p></div>
 <div class="ben"><span class="ic" data-ic="flag"></span><p><b>Modernisation keeps its time.</b> The roadmap team works in protected hours, so plans hold.</p></div>
-<div class="ben"><span class="ic nv" data-ic="users"></span><p><b>One lead, one point of contact.</b> Berwin sees both streams and balances them as priorities shift.</p></div>
+<div class="ben"><span class="ic nv" data-ic="users"></span><p><b>One lead, one point of contact.</b> The team lead sees both streams and balances them as priorities shift.</p></div>
 </div>
 </div>
 <div class="take rise" style="--d:.5s"><span class="ic" data-ic="users"></span><p><b>Same people, clearer lanes.</b> Requests get answered and the roadmap keeps moving.</p></div>
@@ -260,7 +260,12 @@ button.card:hover,.lift:hover{transform:translateY(-3px);border-color:var(--teal
 .ring .rv{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700}
 .arc{transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1) .3s}
 .known{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
-.known .card{min-height:110px}
+.known .card{min-height:96px}
+.procs{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
+.pt{display:flex;gap:14px;align-items:center}
+.pst{display:flex;gap:14px;align-items:center;border-left:1.5px solid var(--line);padding-left:18px}
+.pn2{font-size:44px;font-weight:700;line-height:1;color:var(--tealink);min-width:64px}.pn2.g{color:var(--goldink)}
+@media(max-width:700px){.procs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pt{grid-column:1/-1}.pst{border-left:0;padding-left:0}}
 .est .fn{display:grid;gap:8px;justify-items:start}.est em{font-style:normal;font-size:13px;padding:2px 10px}
 .known .card{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px}
 </style>
@@ -276,6 +281,11 @@ button.card:hover,.lift:hover{transform:translateY(-3px);border-color:var(--teal
 <span class="fn end">Reports<em class="chip c-prog">Moving across</em></span>
 </div>
 <div class="flow est" style="margin-top:12px"><span class="fn old">SQL Server procedures, SSAS / Import<em class="chip c-wait">Retire after cutover</em></span></div>
+</div>
+<div class="card procs rise" style="--d:.25s">
+<div class="pt"><span class="ic gd" data-ic="db"></span><div><h3>Stored procedures migrated</h3><p class="sm">As of today</p></div></div>
+<div class="pst"><p class="pn2"><span data-count="54">0</span></p><p><b>Development</b><br><span class="sm">DSQL-ANRPT-02</span></p></div>
+<div class="pst"><p class="pn2 g"><span data-count="33">0</span></p><p><b>Production</b><br><span class="sm">PSQL-ANRPT-01</span></p></div>
 </div>
 <div class="grid known" id="known"></div>
 <div class="take rise" style="--d:.6s"><span class="ic" data-ic="map"></span><p><b>After April, the old path retires.</b> Every report reads from one platform.</p></div>
@@ -654,11 +664,11 @@ document.querySelectorAll('[data-ic]').forEach(el=>el.innerHTML=ic(el.dataset.ic
 const NOTES=[
  ["Herwin opens","Thank Andrew for the time. Frame today as a look at where the platform stands and where it goes next."],
  ["Harish","Last time we agreed to change how the team works. That change is in place."],
- ["Berwin, then Harish","Let the split animation play. Berwin explains how the two streams work day to day. Harish: this structure gives RRTS a clear owner for every request, and we would like to keep it going."],
- ["Berwin","Walk the before and after flow. Let Andrew react to the speed and RLS changes."],
- ["Berwin","Walk what is live, what is in flight and what comes next."],
+ ["Team lead, then Harish","Let the split animation play. The team lead explains how the two streams work day to day. Harish: this structure gives RRTS a clear owner for every request, and we would like to keep it going."],
+ ["Team lead","Walk the before and after flow. Let Andrew react to the speed and RLS changes."],
+ ["Team lead","Walk what is live, what is in flight and what comes next. Call out the procedure counts: 54 migrated in Dev, 33 already in Production."],
  ["Herwin","Tap items open as you go. Harish asks: what would you need to see before you switch off the legacy path?"],
- ["Berwin","Leakage of data and of logic. Ask Andrew which of these he already enforces today."],
+ ["Team lead","Leakage of data and of logic. Ask Andrew which of these he already enforces today."],
  ["Harish","Invite Andrew to drag the slider himself. The plan holds April at about 25% ad hoc."],
  ["Harish","After April, what does done look like for you: migrated, or trusted?"],
  ["Herwin, with Harish's questions","When the last report moves, who keeps an eye on Fabric capacity cost? How many models still hold their own version of customer logic?"],
