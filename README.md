@@ -6,18 +6,14 @@ Interactive presentation deck for Coffee Meet No. 05 (December 2026) between RRT
 
 ## What it covers
 
-1. What we agreed in October: the two-team model, in place
-2. Since the team split: one pool to two dedicated teams
-3. What users feel today: Direct Lake, tuned reports, row-level security
-4. The estate map: the platform layer by layer, what is live and what comes next
-5. Till April: ten things that finish the migration properly
-6. One standard for every stored procedure
-7. Why April: the finish-date simulator
-8. The maturity ladder: migrated, stable, optimised, governed, AI-ready
-9. After April: the next twelve months
-10. Where a trusted platform leads: analytics options
-11. Your priorities: live Now / Next / Later board
-12. Next step
+1. Cover: Fabric modernisation, status, plan to 2 May and 2027 scope
+2. Team structure: two delivery pairs, one team lead
+3. In use today: Direct Lake, row-level security, migrated stored procedures
+4. Report migration status, from the Modernization Reports status sheet
+5. Scope to complete by 2 May 2027
+6. Proposed scope: May to December 2027
+7. Prioritisation: Now / Next / Later board
+8. Summary and next steps
 
 ## How to present
 
@@ -28,7 +24,7 @@ Interactive presentation deck for Coffee Meet No. 05 (December 2026) between RRT
 
 ## Updating the content
 
-Statuses sit in the `DATA` block at the top of the script in `index.html`. The April simulator uses the planning basis of about 25% ad hoc effort.
+Report counts come from the Modernization Reports status sheet.
 
 ## Files
 
