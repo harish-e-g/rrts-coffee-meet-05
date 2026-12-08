@@ -41,9 +41,9 @@ p{margin:0}.sub{font-size:19px;color:var(--muted);max-width:62ch}.lbl{font-size:
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--sh);transition:transform .3s ease,box-shadow .3s ease,border-color .3s}
 button.card:hover,.lift:hover{transform:translateY(-3px);border-color:var(--teal)}
 .grid{display:grid;gap:16px}
-.ic{width:40px;height:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:var(--soft);color:var(--tealink);flex:none}
+.ic{width:40px;height:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#F26722,#FF9147);color:#fff;flex:none;box-shadow:0 4px 10px rgba(242,103,34,.25)}
 .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.ic.gd{background:var(--goldsoft);color:var(--goldink)}.ic.nv{background:var(--navy);color:#fff}
+.ic.gd{background:linear-gradient(135deg,#2B2B2B,#4A4A4A);color:#FF9147;box-shadow:0 4px 10px rgba(30,30,30,.2)}.ic.nv{background:linear-gradient(135deg,#1E1E1E,#3A3A3A);color:#fff;box-shadow:0 4px 10px rgba(30,30,30,.2)}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;border-radius:999px;padding:4px 12px;white-space:nowrap}
 .c-done{background:var(--soft);color:var(--tealink)}.c-prog{background:var(--goldsoft);color:var(--goldink)}
 .c-moved{background:var(--goldsoft);color:var(--goldink);outline:1.5px dashed var(--gold)}
@@ -75,6 +75,7 @@ button.card:hover,.lift:hover{transform:translateY(-3px);border-color:var(--teal
 .take .ic{background:#2B2B2B;color:var(--gold)}
 .take::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(90deg,transparent,rgba(242,103,34,.25),transparent);animation:sheen 5s ease-in-out infinite}
 @keyframes sheen{0%,60%{left:-40%}100%{left:120%}}
+.dense .frame{gap:12px}
 .frame>.top+*{margin-top:auto}.frame>:last-child{margin-bottom:auto}
 @media(min-width:1900px){.frame>*{zoom:1.22}.rib,.notes{zoom:1.15}}@media(min-width:2400px){.frame>*{zoom:1.45}.rib,.notes{zoom:1.3}}
 @media(max-width:600px){.frame{padding:18px}.logo{width:120px;height:28px}.cnt{display:none}}
@@ -133,7 +134,7 @@ button.card:hover,.lift:hover{transform:translateY(-3px);border-color:var(--teal
 </div>
 </section>
 
-<section class="slide" data-t="Team split">
+<section class="slide" data-t="Team structure">
 <style>
 .split{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
 .stage{position:relative;height:270px;border-radius:16px;background:var(--bg);border:1px dashed var(--line)}
@@ -178,7 +179,7 @@ button.card:hover,.lift:hover{transform:translateY(-3px);border-color:var(--teal
 </div>
 </section>
 
-<section class="slide" data-t="What users feel">
+<section class="slide" data-t="In use today">
 <style>
 .flows{display:grid;gap:12px}
 .flow{display:flex;align-items:center;flex-wrap:wrap;row-gap:10px}
@@ -193,20 +194,24 @@ button.card:hover,.lift:hover{transform:translateY(-3px);border-color:var(--teal
 .fa.slow i{background:repeating-linear-gradient(90deg,var(--frame) 0 6px,transparent 6px 11px)}
 @media(max-width:600px){.flow{flex-direction:column;align-items:flex-start}.fa{flex-direction:row;gap:10px;padding:2px 0 2px 22px}.fa i{width:26px;transform:rotate(90deg);margin:10px 0}}
 .wins{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.twin{display:grid;grid-template-rows:auto auto 1fr;gap:12px}
+.twin>p{min-height:3.1em}
+.tb{display:flex;gap:22px;align-items:center;min-height:56px;flex-wrap:wrap}
+.tb .pst:first-child{border-left:0;padding-left:0}
 .prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
 .pb{grid-column:1/-1;height:12px;border-radius:999px;background:var(--line);overflow:hidden}.pb i{display:block;height:100%;width:100%;border-radius:999px;background:var(--gold);transition:width 1.6s cubic-bezier(.2,.8,.2,1) .4s}
 .pb i.t{background:var(--teal)}
 .rlsr{display:flex;gap:8px;flex-wrap:wrap}
 .procs{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
 .pt{display:flex;gap:14px;align-items:center}
-.wins .procs{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:center}.wins .procs .pt{grid-column:1/-1}.wins .procs .pst:nth-of-type(2){border-left:0;padding-left:0}
+
 .pst{display:flex;gap:14px;align-items:center;border-left:1.5px solid var(--line);padding-left:18px}
 .pn2{font-size:44px;font-weight:700;line-height:1;color:var(--tealink);min-width:64px}.pn2.g{color:var(--goldink)}
 @media(max-width:700px){.procs{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pt{grid-column:1/-1}.pst{border-left:0;padding-left:0}}
 .est .fn{display:grid;gap:8px;justify-items:start}.est em{font-style:normal;font-size:13px;padding:2px 10px}
 .known .card{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px}
 
-.rlsr span{width:44px;height:44px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;color:var(--tealink);opacity:0;transform:scale(.6);transition:opacity .4s,transform .4s cubic-bezier(.2,1.6,.4,1);transition-delay:calc(.4s + var(--i)*.12s)}
+.rlsr span{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#F26722,#FF9147);display:flex;align-items:center;justify-content:center;color:#fff;opacity:0;transform:scale(.6);transition:opacity .4s,transform .4s cubic-bezier(.2,1.6,.4,1);transition-delay:calc(.4s + var(--i)*.12s)}
 .in .rlsr span{opacity:1;transform:none}
 .rlsr svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 </style>
@@ -220,12 +225,12 @@ button.card:hover,.lift:hover{transform:translateY(-3px);border-color:var(--teal
 <div class="flow"><span class="fn new">Lakehouse tables</span><span class="fa live">Direct Lake<i></i></span><span class="fn new">Semantic model</span><span class="fa live">read<i></i></span><span class="fn end">Report</span></div>
 </div>
 <div class="grid wins">
-<div class="card grid rise" style="gap:12px;--d:.35s;align-content:start"><div style="display:flex;gap:12px;align-items:center"><span class="ic" data-ic="lock"></span><h3>Row-level security, Phase 1</h3></div><p>RLS is defined as roles in the semantic model, deployed with the model, and tested by role rather than under the developer's own account.</p><div class="rlsr" id="rlsr" aria-label="Six reports secured in Phase 1"></div><p><span class="chip c-done stamp"><span class="dot"></span>Phase 1: 6 reports · 24 Nov to 11 Dec</span></p></div>
-<div class="card procs rise" style="--d:.4s">
-<div class="pt"><span class="ic gd" data-ic="db"></span><div><h3>Stored procedures migrated</h3><p class="sm">As of today</p></div></div>
-<div class="pst"><p class="pn2"><span data-count="54">0</span></p><p><b>Development</b><br><span class="sm">DSQL-ANRPT-02</span></p></div>
-<div class="pst"><p class="pn2 g"><span data-count="33">0</span></p><p><b>Production</b><br><span class="sm">PSQL-ANRPT-01</span></p></div>
-</div>
+<div class="card twin rise" style="--d:.25s"><div class="pt"><span class="ic" data-ic="lock"></span><div><h3>Row-level security, Phase 1</h3><p class="sm">6 reports · 24 Nov to 11 Dec</p></div></div>
+<p>RLS is defined as roles in the semantic model, deployed with the model, and tested by role rather than under the developer's own account.</p>
+<div class="tb"><div class="rlsr" id="rlsr" aria-label="Six reports secured in Phase 1"></div></div></div>
+<div class="card twin rise" style="--d:.35s"><div class="pt"><span class="ic" data-ic="db"></span><div><h3>Stored procedures migrated</h3><p class="sm">As of today · development and production</p></div></div>
+<p>Procedures migrated off the legacy path, counted separately on the development server and the production server as of today.</p>
+<div class="tb"><div class="pst"><p class="pn2"><span data-count="54">0</span></p><p><b>Development</b><br><span class="sm">DSQL-ANRPT-02</span></p></div><div class="pst"><p class="pn2 g"><span data-count="33">0</span></p><p><b>Production</b><br><span class="sm">PSQL-ANRPT-01</span></p></div></div></div>
 </div>
 <div class="take rise" style="--d:.5s"><span class="ic" data-ic="eye"></span><p><b>Effect:</b> lower report latency, and access restricted at the model layer.</p></div>
 
@@ -241,7 +246,8 @@ button.card:hover,.lift:hover{transform:translateY(-3px);border-color:var(--teal
 .sb i.g{background:var(--gold)}
 .sr b{text-align:right;font-weight:700}
 .mods{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
-.mods .card{display:grid;gap:10px;align-content:start}
+.mods .card{display:grid;gap:10px;grid-template-rows:auto 1fr auto}
+.mods p{font-size:15px}
 .mods ul{margin:0;padding-left:18px;font-size:15px;color:var(--muted);display:grid;gap:4px}
 .mh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .mh b{font-size:28px;font-weight:700;color:var(--tealink);white-space:nowrap}
@@ -258,15 +264,15 @@ button.card:hover,.lift:hover{transform:translateY(-3px);border-color:var(--teal
 <div class="sr"><span>Included in app</span><div class="sb"><i class="g" data-w="37"></i></div><b>10 / 27</b></div>
 </div>
 <div class="grid mods">
-<div class="card rise lift" style="--d:.2s"><div class="mh"><h3>Sales</h3><b>13 / 13</b></div><p class="sm">Switched over to production. 10 of 13 included in the app.</p><ul><li>Remaining: add Revenue Adjustment, Consolidated Metrics and Date Pro Details to the app</li></ul></div>
-<div class="card rise lift" style="--d:.28s"><div class="mh"><h3>Linehaul_Current</h3><b>4 / 10</b></div><p class="sm">Switched over: both Yield Management reports, Pricing Accountability, Allowance-Rebate-Incentives.</p><ul><li>Dev ready, to production: Customer Point of View, Financial Inspection Report, Linehaul Report, Service (Linehaul, Operation, Partner)</li></ul></div>
-<div class="card rise lift" style="--d:.36s"><div class="mh"><h3>OperationsExcellence</h3><b>1 / 4</b></div><p class="sm">Switched over: Operations Performance League.</p><ul><li>Dev ready, to production: Ops Management Report</li><li>To build: Operations Accountability Dashboard (Partners, Operations)</li></ul></div>
+<div class="card rise lift" style="--d:.2s"><div class="mh"><h3>Sales</h3><b>13 / 13</b></div><p><span class="lbl">Switched over:</span> all 13 reports</p><p><span class="lbl">Remaining:</span> 3 to add to the app</p></div>
+<div class="card rise lift" style="--d:.28s"><div class="mh"><h3>Linehaul_Current</h3><b>4 / 10</b></div><p><span class="lbl">Switched over:</span> Yield Management (2), Pricing Accountability, Allowance-Rebate-Incentives</p><p><span class="lbl">Remaining:</span> 6 dev ready for production</p></div>
+<div class="card rise lift" style="--d:.36s"><div class="mh"><h3>OperationsExcellence</h3><b>1 / 4</b></div><p><span class="lbl">Switched over:</span> Operations Performance League</p><p><span class="lbl">Remaining:</span> 1 dev ready for production, 2 to build</p></div>
 </div>
 <div class="take rise" style="--d:.5s"><span class="ic" data-ic="flag"></span><p><b>Remaining to 2 May 2027:</b> 7 entries from dev to production, 2 to build, and 17 to add to the app.</p></div>
 </div>
 </section>
 
-<section class="slide" data-t="Till May">
+<section class="slide" data-t="Scope to 2 May">
 <style>
 .track{position:relative;padding:8px 6px 0}
 .track .tl{position:absolute;left:20px;right:20px;top:27px;height:4px;border-radius:999px;background:var(--line)}
@@ -277,7 +283,9 @@ button.card:hover,.lift:hover{transform:translateY(-3px);border-color:var(--teal
 .in .nodes b{border-color:var(--teal);color:var(--tealink)}
 .nodes b.hl{background:var(--gold);border-color:var(--gold);color:var(--navy);transform:scale(1.15);transition-delay:0s}
 .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:6px}
-.mand{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.mand{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1200px){.mand{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.mand{grid-template-columns:minmax(0,1fr)}}
+.mand .mc{align-content:start}
 .mc{display:grid;gap:8px;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%}
 .mc .why{max-height:0;overflow:hidden;opacity:0;color:var(--muted);font-size:15px;transition:max-height .4s ease,opacity .3s,padding .3s;border-top:1px solid transparent}
 .mc[aria-expanded=true]{border-color:var(--gold)}.mc[aria-expanded=true] .why{max-height:140px;opacity:1;padding-top:8px;border-top-color:var(--line)}
@@ -294,7 +302,7 @@ button.card:hover,.lift:hover{transform:translateY(-3px);border-color:var(--teal
 </div>
 </section>
 
-<section class="slide" data-t="After May">
+<section class="slide dense" data-t="May to December">
 <style>
 .chev{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .aft{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
@@ -309,17 +317,25 @@ button.card:hover,.lift:hover{transform:translateY(-3px);border-color:var(--teal
 .it{padding:9px 14px}
 .it p:first-child{line-height:1.3}.it p:last-child{font-size:15px;color:var(--muted)}
 .cont{background:var(--goldsoft);border-color:transparent;display:flex;gap:14px;align-items:center}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.duo{grid-template-columns:minmax(0,1fr)}}
+.duo .card{padding:12px 18px}.duo p{font-size:15px;line-height:1.45}
+.qa{display:flex;gap:14px;align-items:center;border:2px solid var(--teal);background:var(--soft);position:relative}
+.usp{position:absolute;top:-11px;right:16px;background:var(--teal);color:#fff;font-size:13px;font-weight:500;border-radius:999px;padding:2px 12px}
 </style>
 <div class="frame"><i class="glow g1"></i>
 <div class="top"><div class="logo" role="img" aria-label="Prowesstics"></div><span class="tag">05 · May to December 2027</span></div>
 <div class="head"><h2 class="rise">Proposed scope: May to December 2027</h2><p class="sub rise" style="--d:.08s">Options proposed for discussion, grouped by maturity level.</p></div>
 <div class="chev rise" id="chev" style="--d:.12s"></div>
 <div class="aft" id="aft"></div>
-<div class="card cont rise" style="--d:.6s"><span class="ic gd" data-ic="users"></span><p><b>Continuity:</b> the current team holds the context on legacy logic, edge cases and the fixes made during migration.</p></div>
+<div class="duo">
+<div class="card qa rise" style="--d:.55s"><span class="ic" data-ic="check"></span><p><b>Automated QA, a Prowesstics strength:</b> Selenium and Python report testing already runs, capturing failures with screenshots and alerting the owner. Extended to data regression on every release.</p><span class="usp">Our USP</span></div>
+<div class="card cont rise" style="--d:.6s"><span class="ic gd" data-ic="users"></span><p><b>Continuity:</b> the current team holds the context on legacy logic, edge cases and the fixes made during migration, so none of it is relearned after 2 May.</p></div>
+</div>
 </div>
 </section>
 
-<section class="slide" data-t="Your priorities">
+<section class="slide dense" data-t="Prioritisation">
 <style>
 .board{display:grid;grid-template-columns:minmax(0,2.6fr) repeat(3,minmax(0,1fr));gap:12px}
 .pool{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -331,10 +347,10 @@ button.card:hover,.lift:hover{transform:translateY(-3px);border-color:var(--teal
 .lane h3,.pool h3{font-size:17px;display:flex;justify-content:space-between;align-items:center}
 .lane h3 em{font-style:normal;font-size:14px;min-width:28px;height:28px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:var(--soft);color:var(--tealink)}
 .lane.l1 h3 em{background:var(--gold);color:var(--navy)}
-.pi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:7px 10px;display:grid;gap:4px;line-height:1.3;font-size:15px;animation:flip .35s ease}
+.pi{align-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 10px;display:grid;gap:4px;line-height:1.25;font-size:15px;animation:flip .35s ease}
 .lane .pi{background:var(--soft);border-color:transparent}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
-.seg button{min-height:30px;min-width:44px;border-radius:999px;border:1.5px solid var(--frame);background:transparent;color:var(--ink);font:inherit;font-size:14px;padding:4px 12px;cursor:pointer;transition:background .2s,color .2s}
+.seg button{height:28px;min-height:0;line-height:1;padding:0 10px!important;min-width:44px;border-radius:999px;border:1.5px solid var(--frame);background:transparent;color:var(--ink);font:inherit;font-size:14px;padding:4px 12px;cursor:pointer;transition:background .2s,color .2s}
 .seg button:hover{border-color:var(--teal)}
 .seg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
 </style>
@@ -346,7 +362,7 @@ button.card:hover,.lift:hover{transform:translateY(-3px);border-color:var(--teal
 </div>
 </section>
 
-<section class="slide" data-t="Close">
+<section class="slide" data-t="Summary">
 <style>
 .close{justify-content:space-between}
 .asks{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
@@ -369,7 +385,7 @@ button.card:hover,.lift:hover{transform:translateY(-3px);border-color:var(--teal
 <div class="hz rise" style="--d:.1s">
 <div class="hp"><p class="lbl">Till 2 May 2027</p><p><b>Current commitment</b><br>Complete the migration and decommission the legacy path</p></div>
 <span class="ha" aria-hidden="true"><i></i></span>
-<div class="hp g"><p class="lbl">May to December 2027</p><p><b>Proposed scope</b><br>Stabilisation, architecture redesign, data warehouse, business metrics, governance</p></div>
+<div class="hp g"><p class="lbl">May to December 2027</p><p><b>Proposed scope</b><br>Stabilisation, architecture redesign, data warehouse, business metrics, automated QA, governance</p></div>
 </div>
 <div class="grid asks">
 <div class="card rise" style="--d:.15s"><span class="ic" data-ic="users"></span><p class="lbl">Request</p><p>Continue the current team through December 2027 to deliver the proposed scope.</p></div>
@@ -429,12 +445,10 @@ const MAND=[
  ["Run old and new side by side, and reconcile","Numbers matched and signed off per report. One mismatch found by a user, and trust in the new reports drops."],
  ["Convert the procedures behind migrated reports","While legacy procedures feed Fabric, the evening failure window still reaches the new reports."],
  ["Apply the stored procedure standard","Execute rights only, no direct table reads; parameterised SQL; no filters that bypass RLS; one owned definition per business rule; explicit columns; Git, review, error handling and run logs on every procedure."],
- ["Make Direct Lake production-ready","V-Order and table maintenance, with guardrails against DirectQuery fallback, so speed holds as data grows."],
- ["Baseline and monitor capacity before cutover","Unwatched capacity throttles on a busy day, and every report slows at once."],
+ ["Direct Lake and capacity readiness","V-Order, table maintenance and DirectQuery fallback guardrails, with a capacity baseline and monitoring in place before cutover."],
  ["Dev, Test and Prod with Git integration","Every change tested before users see it, and reversible if it breaks."],
  ["Plan cutover and retire legacy","SSAS models, agent jobs and packages retired on dates. Running both doubles cost and keeps two versions of the truth."],
- ["Hand over lineage, data dictionary and runbooks","The RRTS BI team can operate and extend what was built."],
- ["Business UAT and hypercare after cutover","Users sign off before go-live, and the team stays close in the first weeks."]];
+ ["Hand over lineage, data dictionary and runbooks","The RRTS BI team can operate and extend what was built."]];
 $('#nodes').innerHTML=MAND.map((m,i)=>`<b style="--i:${i}" title="${esc(m[0])}">${i+1}</b>`).join('');
 $('#mand').innerHTML=MAND.map((m,i)=>`<button class="card mc rise" style="--d:${.2+i*.05}s" aria-expanded="false" data-i="${i}"><span class="row"><span class="n">${i+1}</span><h3>${esc(m[0])}</h3></span><span class="why">${esc(m[1])}</span></button>`).join('');
 $('#mand').addEventListener('click',e=>{const b=e.target.closest('.mc');if(!b)return;const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',open);
@@ -442,10 +456,10 @@ $('#mand').addEventListener('click',e=>{const b=e.target.closest('.mc');if(!b)re
 
 /* after May */
 const AFT=[
- ["Stable","check",[["Bug fixing and stabilisation","Issues found after cutover identified, prioritised and fixed, so the platform settles."],["Peak season and year-end on the new stack","First peak season and year-end close on Fabric."],["Production support with clear SLAs","Including cover for the 5 PM to 1 AM CT window."],["Data quality and monitoring","Freshness, volume and anomaly alerts before a user notices."]]],
+ ["Stable","check",[["Bug fixing and stabilisation","Issues found after cutover identified, prioritised and fixed, so the platform settles."],["Peak season and year-end on Fabric","First peak season and year-end close on the new stack."],["Production support with clear SLAs","Including cover for the 5 PM to 1 AM CT window."],["Data quality and monitoring","Freshness, volume and anomaly alerts before a user notices."]]],
  ["Optimised","gauge",[["Architecture redesign","Target architecture redesigned on the Sales model pattern, not carried over from legacy."],["Proper data warehousing","One warehouse layer with shared customer, lane, terminal and date dimensions."],["Every stored procedure to one standard","Set-based rewrites, logic moved into versioned pipelines."],["Capacity cost control","Optimisation, scheduling and cost per report on Fabric."]]],
  ["Governed","shield",[["Business metrics, structured","Every KPI defined once, then checked, refined and maintained."],["Security and governance at full scale","RLS on every report, access reviews, lineage."],["CI/CD and data regression tests","Extending today's automated testing to the data itself."],["Fabric releases adopted safely","Monthly platform changes evaluated and tested before production."]]],
- ["AI-ready","spark",[["Foundation for analytics and AI","Data model prepared for forecasting, optimisation and document AI."],["Certified self-service","Trusted datasets and training, without new copies of the logic."],["Analytics use cases (optional)","Cost-to-serve, volume forecasting, churn early warning, quote intelligence, document AI for BOLs. For RRTS to prioritise."]]]];
+ ["AI-ready","spark",[["Foundation for analytics and AI","Data model prepared for forecasting, optimisation and document AI."],["Certified self-service","Trusted datasets and training, without new copies of the logic."],["Analytics use cases (optional)","Forecasting, churn warning, quote intelligence, document AI. For RRTS to prioritise."],["Semantic models ready for Copilot","Descriptions, synonyms and certified measures for correct natural-language answers."]]]];
 $('#chev').innerHTML=AFT.map((c,i)=>`<div class="ch"><span class="ic${i===3?' nv':i===1?' gd':''}" ${i===3?'style="background:#2B2B2B"':''}>${ic(c[1])}</span>${esc(c[0])}</div>`).join('');
 $('#aft').innerHTML=AFT.map((c,j)=>`<div class="col">${c[2].map((x,i)=>`<div class="card it rise lift" style="--d:${.2+j*.1+i*.06}s"><p><b style="font-weight:500">${esc(x[0])}</b></p><p>${esc(x[1])}</p></div>`).join('')}</div>`).join('');
 
@@ -454,7 +468,7 @@ try{const v=JSON.parse(localStorage.getItem('rrts-coffee-meet-05')||'{}');prio=v
 const save=()=>{try{localStorage.setItem('rrts-coffee-meet-05',JSON.stringify({prio}))}catch(e){}};
 
 /* priority board */
-const ITEMS=AFT.flatMap(c=>c[2].map(x=>x[0])),LANES=[["now","Now"],["next","Next"],["later","Later"]];
+const ITEMS=[...AFT.flatMap(c=>c[2].map(x=>x[0])),"Automated QA and data regression"],LANES=[["now","Now"],["next","Next"],["later","Later"]];
 const card=k=>`<div class="pi"><span>${esc(k)}</span><div class="seg">${LANES.map(l=>`<button class="${prio[k]===l[0]?'on':''}" data-k="${esc(k)}" data-l="${l[0]}">${l[1]}</button>`).join('')}</div></div>`;
 const drawB=()=>{const pool=ITEMS.filter(k=>!prio[k]);
  $('#board').innerHTML=`<div class="pool"><h3>To place <span class="sm">${pool.length} left</span></h3>${pool.map(card).join('')||'<p class="sm">Every item is placed.</p>'}</div>`+
