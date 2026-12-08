@@ -1,8 +1,8 @@
-# RRTS × Prowesstics · Coffee Meet · December 2026
+# RRTS × Prowesstics · Coffee Meet No. 05
 
-Interactive presentation deck for the December 2026 Coffee Meet between RRTS and Prowesstics.
+Interactive presentation deck for Coffee Meet No. 05 (December 2026) between RRTS and Prowesstics, continuing the monthly series after No. 02 (June), No. 03 (August) and No. 04 (September 2026).
 
-**Live deck:** https://harish-e-g.github.io/rrts-coffee-meet-dec26/
+**Live deck:** https://harish-e-g.github.io/rrts-coffee-meet-05/
 
 ## What it covers
 
@@ -29,6 +29,14 @@ Interactive presentation deck for the December 2026 Coffee Meet between RRTS and
 ## Updating the numbers
 
 All figures sit in the `DATA` block at the top of the script in `index.html`. A value left as `null` shows an "Awaiting tracker data" chip; nothing is invented.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `index.html` | The deck |
+| `PWT_Logo.png` | Prowesstics wordmark (PWT = Prowesstics) |
+| `README.md` | This guide |
 
 ## Credits
 

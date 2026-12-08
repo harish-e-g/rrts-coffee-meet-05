@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RRTS Coffee Meet December</title>
+<title>RRTS x Prowesstics - Coffee Meet No. 05</title>
 <meta name="author" content="Harish E G">
-<meta name="description" content="RRTS and Prowesstics Coffee Meet, December 2026: modernisation status, the path to April and the next twelve months.">
+<meta name="description" content="RRTS x Prowesstics Coffee Meet No. 05, December 2026: modernisation status, the path to April and the next twelve months.">
 <meta name="claude:search" content="An interactive presentation deck for a monthly client coffee meet on a data platform modernisation to Microsoft Fabric. Viewers page through animated scenes, watch a team split into two, move a simulator gauge, climb a maturity staircase and rank next-year priorities on a live board. Navy, teal and gold blueprint style with rounded cards, like a consulting roadmap review.">
 <style>
 /* VOICE: calm, factual review between engineers; credit first, no blame.
@@ -35,7 +35,7 @@ p{margin:0}.sub{font-size:19px;color:var(--muted);max-width:62ch}.lbl{font-size:
 .g1{background:var(--teal);right:-18vmax;top:-22vmax;transform:translate(calc(var(--mx)*-24px),calc(var(--my)*-24px))}
 .g2{background:var(--gold);left:-22vmax;bottom:-26vmax;opacity:.14;transform:translate(calc(var(--mx)*24px),calc(var(--my)*24px))}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{width:150px;height:34px;background:url(logo.png) left center/contain no-repeat;border-radius:8px}
+.logo{width:150px;height:34px;background:url(PWT_Logo.png) left center/contain no-repeat;border-radius:8px}
 .tag{font-size:14px;font-weight:500;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
 .head{display:grid;gap:10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--sh);transition:transform .3s ease,box-shadow .3s ease,border-color .3s}
@@ -102,7 +102,7 @@ button.card:hover,.lift:hover{transform:translateY(-3px);border-color:var(--teal
 .who{display:flex;gap:28px;flex-wrap:wrap;font-size:15px;color:#C9D7E7}.who b{color:#fff;font-weight:500;display:block}
 </style>
 <div class="frame dark cover"><i class="glow g1"></i><i class="glow g2"></i>
-<div class="top"><div class="logo" role="img" aria-label="Prowesstics"></div><span class="tag">RRTS × Prowesstics · Coffee Meet · December 2026</span></div>
+<div class="top"><div class="logo" role="img" aria-label="Prowesstics"></div><span class="tag">RRTS × Prowesstics · Coffee Meet No. 05 · December 2026</span></div>
 <div class="cvgrid">
 <div class="head" style="gap:18px">
 <h1 class="rise">From migrated to trusted</h1>
@@ -617,8 +617,8 @@ const VAL=[
  ["Predict","chart",[["Volume forecasting by lane and terminal","Capacity, trailer and staffing plans ahead of peaks."],["Service failure prediction","Late shipments flagged while there is time to act."],["Customer churn early warning","Shrinking accounts spotted before they leave."],["Segmentation and share of wallet","Where customers have room to grow."]]],
  ["Recommend and automate","spark",[["Quote intelligence","Win and loss patterns by lane, a rate band per quote."],["Linehaul load and network optimisation","Better trailer fill and fewer empty miles, with open-source solvers."],["Document AI for BOLs","Structured data from paperwork, human review when unsure."],["Plain-English report assistant","Questions asked of trusted models in plain language."]]]];
 let picks=[],prio={};
-try{const s=JSON.parse(localStorage.getItem('rrts-cm-dec26')||'{}');picks=s.picks||[];prio=s.prio||{}}catch(e){}
-const save=()=>{try{localStorage.setItem('rrts-cm-dec26',JSON.stringify({picks,prio}))}catch(e){}};
+try{const s=JSON.parse(localStorage.getItem('rrts-coffee-meet-05')||'{}');picks=s.picks||[];prio=s.prio||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('rrts-coffee-meet-05',JSON.stringify({picks,prio}))}catch(e){}};
 $('#val').innerHTML=VAL.map((c,j)=>`<div class="vs rise" style="--d:${.15+j*.12}s"><h3><span class="ic${j===2?' nv':j===1?' gd':''}" ${j===2?'style="background:#112B5A"':''}>${ic(c[1])}</span>${esc(c[0])}</h3>${c[2].map(x=>`<button class="card uc" aria-pressed="false" data-k="${esc(x[0])}"><b style="font-weight:500">${esc(x[0])}</b><p>${esc(x[1])}</p></button>`).join('')}</div>`).join('');
 const drawVal=()=>{document.querySelectorAll('.uc').forEach(b=>b.setAttribute('aria-pressed',picks.includes(b.dataset.k)));$('#pk').textContent=picks.length+' of 2 picked'};
 $('#val').addEventListener('click',e=>{const b=e.target.closest('.uc');if(!b)return;const k=b.dataset.k;
@@ -632,7 +632,7 @@ const drawB=()=>{const pool=ITEMS.filter(k=>!prio[k]);
  LANES.map((l,i)=>{const its=ITEMS.filter(k=>prio[k]===l[0]);return `<div class="lane l${i+1}"><h3>${l[1]}<em>${its.length}</em></h3>${its.map(card).join('')}</div>`}).join('')};
 $('#board').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b)return;const k=b.dataset.k;if(prio[k]===b.dataset.l)delete prio[k];else prio[k]=b.dataset.l;save();drawB()});drawB();
 $('#reset').addEventListener('click',()=>{prio={};picks=[];save();drawB();drawVal();$('#cmsg').textContent='Board cleared.'});
-$('#copy').addEventListener('click',async()=>{const t=['RRTS Coffee Meet, December 2026: priorities',...LANES.map(l=>l[1]+': '+(ITEMS.filter(k=>prio[k]===l[0]).join('; ')||'none')),'Pilots picked: '+(picks.join('; ')||'none')].join('\n');
+$('#copy').addEventListener('click',async()=>{const t=['RRTS x Prowesstics, Coffee Meet No. 05 (December 2026): priorities',...LANES.map(l=>l[1]+': '+(ITEMS.filter(k=>prio[k]===l[0]).join('; ')||'none')),'Pilots picked: '+(picks.join('; ')||'none')].join('\n');
  try{await navigator.clipboard.writeText(t);$('#cmsg').textContent='Summary copied.'}catch(e){$('#cmsg').textContent='Copy was blocked by the browser.'}});
 
 document.querySelectorAll('[data-ic]').forEach(el=>el.innerHTML=ic(el.dataset.ic));
