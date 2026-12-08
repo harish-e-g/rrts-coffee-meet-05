@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RRTS Coffee Meet December</title>
+<meta name="author" content="Harish E G">
+<meta name="description" content="RRTS and Prowesstics Coffee Meet, December 2026: modernisation status, the path to April and the next twelve months.">
+<meta name="claude:search" content="An interactive presentation deck for a monthly client coffee meet on a data platform modernisation to Microsoft Fabric. Viewers page through animated scenes, watch a team split into two, move a simulator gauge, climb a maturity staircase and rank next-year priorities on a live board. Navy, teal and gold blueprint style with rounded cards, like a consulting roadmap review.">
+<style>
+/* VOICE: calm, factual review between engineers; credit first, no blame.
+   IDEA: a living blueprint of the RRTS data platform, scene by scene, from what was promised to what comes next.
+   PICTURE: each scene carries one moving object: constellation, team split, data flow, rings, track, gauge, staircase, board.
+   COLOUR and TYPE: Prowesstics Navy Precision (navy, teal, gold) in Avenir, one size per level, bold kept at 700.
+   LAYOUT: full-bleed horizontal snap deck on a faint blueprint grid, chapter ribbon below, presenter notes on N. */
+:root{color-scheme:light dark;--navy:#0A1F44;--navy2:#112B5A;--teal:#5BB4BC;--gold:#E8B452;--tealink:light-dark(#1F6A73,#86D4DA);--goldink:light-dark(#76520F,#F2CF86);--bg:light-dark(#F3F6FA,#06132B);--card:light-dark(#FFFFFF,#0D2350);--ink:light-dark(#0A1F44,#EAF1F8);--muted:light-dark(#3A4964,#B9C7DA);--line:light-dark(#D3DCE8,#25406E);--frame:light-dark(#9DAEC6,#3B5A8C);--soft:light-dark(#E6F3F4,#12345A);--goldsoft:light-dark(#FBF0D9,#3A3218);--grid:light-dark(rgba(10,31,68,.045),rgba(234,241,248,.05));--sh:light-dark(0 10px 30px rgba(10,31,68,.08),0 10px 30px rgba(0,0,0,.35))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 "Avenir","Avenir Next",sans-serif;overflow:hidden;--mx:0;--my:0}
+h1,h2,h3{font-weight:700;margin:0;text-wrap:balance;line-height:1.08}
+h1{font-size:clamp(34px,4.6vw,52px)}h2{font-size:clamp(26px,3vw,36px)}h3{font-size:19px;line-height:1.25}
+p{margin:0}.sub{font-size:19px;color:var(--muted);max-width:62ch}.lbl{font-size:14px;font-weight:500;color:var(--muted)}.sm{font-size:14px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.deck{position:fixed;inset:0 0 68px 0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;overflow-y:auto;padding:14px}
+.frame{position:relative;isolation:isolate;overflow:hidden;min-height:100%;border:1.5px solid var(--frame);border-radius:24px;background:var(--bg);padding:clamp(18px,3vw,40px) clamp(18px,4vw,56px);display:flex;flex-direction:column;gap:22px}
+.frame::before{content:"";position:absolute;inset:0;z-index:-2;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+.glow{position:absolute;z-index:-1;width:46vmax;height:46vmax;border-radius:50%;filter:blur(70px);opacity:.22;pointer-events:none;transition:transform .8s ease-out}
+.g1{background:var(--teal);right:-18vmax;top:-22vmax;transform:translate(calc(var(--mx)*-24px),calc(var(--my)*-24px))}
+.g2{background:var(--gold);left:-22vmax;bottom:-26vmax;opacity:.14;transform:translate(calc(var(--mx)*24px),calc(var(--my)*24px))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{width:150px;height:34px;background:url(logo.png) left center/contain no-repeat;border-radius:8px}
+.tag{font-size:14px;font-weight:500;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.head{display:grid;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--sh);transition:transform .3s ease,box-shadow .3s ease,border-color .3s}
+button.card:hover,.lift:hover{transform:translateY(-3px);border-color:var(--teal)}
+.grid{display:grid;gap:16px}
+.ic{width:40px;height:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;background:var(--soft);color:var(--tealink);flex:none}
+.ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ic.gd{background:var(--goldsoft);color:var(--goldink)}.ic.nv{background:var(--navy);color:#fff}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;border-radius:999px;padding:4px 12px;white-space:nowrap}
+.c-done{background:var(--soft);color:var(--tealink)}.c-prog{background:var(--goldsoft);color:var(--goldink)}
+.c-moved{background:var(--goldsoft);color:var(--goldink);outline:1.5px dashed var(--gold)}
+.c-wait{background:transparent;color:var(--muted);border:1.5px dashed var(--frame)}
+.dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+.c-prog .dot{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.3;transform:scale(.7)}}
+.stamp{transform:scale(1.6) rotate(-8deg);opacity:0;transition:transform .45s cubic-bezier(.2,1.6,.4,1),opacity .3s}
+.in .stamp{transform:none;opacity:1;transition-delay:calc(.5s + var(--d,0s))}
+.rise{opacity:0;transform:translateY(18px) scale(.985);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.in .rise{opacity:1;transform:none}
+.rib{position:fixed;left:0;right:0;bottom:0;height:68px;display:flex;align-items:center;gap:10px;padding:0 16px;background:var(--bg)}
+.nav{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--frame);background:var(--card);color:var(--ink);font:inherit;font-size:20px;cursor:pointer;flex:none;transition:background .2s,color .2s}
+.nav:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.nav:focus-visible,.btn:focus-visible,.seg button:focus-visible,button.card:focus-visible,.rung:focus-visible,.chap button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.chap{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.chap button{flex:1 0 auto;min-width:44px;height:44px;border:0;background:transparent;cursor:pointer;padding:0;display:flex;align-items:center}
+.chap span{display:block;width:100%;height:8px;border-radius:999px;background:var(--line);transition:background .4s,height .3s}
+.chap button:hover span{height:12px}
+.chap button.on span{background:var(--gold)}.chap button.past span{background:var(--teal)}
+.cnt{font-size:14px;color:var(--muted);white-space:nowrap}
+.btn{min-height:44px;border-radius:999px;border:1.5px solid var(--navy);background:var(--navy);color:#fff;font:inherit;font-weight:500;padding:8px 20px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--frame)}
+.notes{position:fixed;right:16px;bottom:80px;width:min(420px,calc(100% - 32px));background:var(--card);border:1.5px solid var(--frame);border-radius:18px;padding:16px 18px;box-shadow:0 18px 40px rgba(10,31,68,.22);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s;z-index:5}
+.notes.show{opacity:1;transform:none;pointer-events:auto}.notes b{display:block;margin-bottom:6px}
+.big{font-size:clamp(40px,6vw,64px);font-weight:700;line-height:1}
+.frame>.top+*{margin-top:auto}.frame>:last-child{margin-bottom:auto}
+@media(min-width:1900px){.frame>*{zoom:1.22}.rib,.notes{zoom:1.15}}@media(min-width:2400px){.frame>*{zoom:1.45}.rib,.notes{zoom:1.3}}
+@media(max-width:600px){.frame{padding:18px}.logo{width:120px;height:28px}.cnt{display:none}}
+</style>
+
+<main class="deck" id="deck">
+
+<section class="slide" data-t="Cover">
+<style>
+.dark{background:var(--navy);color:#EAF1F8;border-color:var(--navy)}
+.dark::before{background-image:linear-gradient(rgba(234,241,248,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(234,241,248,.05) 1px,transparent 1px)}
+.dark .glow{opacity:.3}
+.dark .logo{background-color:#fff;width:170px;height:44px;background-size:80% auto;background-position:center}
+.dark .tag{background:transparent;color:#D6E2EF;border-color:#36507D}
+.dark h1{color:#fff}.dark .sub{color:#C9D7E7}
+.cover{justify-content:space-between}
+.cvgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:900px){.cvgrid{grid-template-columns:minmax(0,1fr)}}
+.const{width:100%;aspect-ratio:1.35;max-height:44vh}
+.const path{fill:none}
+.const .ln{stroke:#36507D;stroke-width:1.5;stroke-dasharray:400;stroke-dashoffset:400}
+.in .const .ln{animation:draw 1.8s ease forwards;animation-delay:var(--d)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.const .nd{fill:#112B5A;stroke:var(--teal);stroke-width:2}
+.const .nd.g{stroke:var(--gold)}
+.const .halo{fill:none;stroke:var(--teal);stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center;animation:halo 2.8s ease-out infinite;animation-delay:var(--d)}
+@keyframes halo{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
+.const text{font:500 13px "Avenir",sans-serif;fill:#C9D7E7}
+.bead{fill:var(--gold)}
+.who{display:flex;gap:28px;flex-wrap:wrap;font-size:15px;color:#C9D7E7}.who b{color:#fff;font-weight:500;display:block}
+</style>
+<div class="frame dark cover"><i class="glow g1"></i><i class="glow g2"></i>
+<div class="top"><div class="logo" role="img" aria-label="Prowesstics"></div><span class="tag">RRTS × Prowesstics · Coffee Meet · December 2026</span></div>
+<div class="cvgrid">
+<div class="head" style="gap:18px">
+<h1 class="rise">From migrated to trusted</h1>
+<p class="sub rise" style="--d:.12s">Where the modernisation stands, what it takes to finish it right by April, and what keeps the new platform fast, governed and ready for what comes next.</p>
+</div>
+<svg class="const rise" style="--d:.2s" viewBox="0 0 540 400" role="img" aria-label="Data platform path from sources to trusted reports">
+<path id="cp" class="ln" style="--d:.2s" d="M60 300 C140 300 140 210 220 210 S300 110 380 110 S470 70 490 70"/>
+<path class="ln" style="--d:.5s" d="M60 300 L130 360"/><path class="ln" style="--d:.6s" d="M220 210 L240 320"/><path class="ln" style="--d:.7s" d="M380 110 L420 230"/>
+<circle class="bead" r="6"><animateMotion dur="4s" repeatCount="indefinite" rotate="auto"><mpath href="#cp"/></animateMotion></circle>
+<circle class="bead" r="6" opacity=".6"><animateMotion dur="4s" begin="2s" repeatCount="indefinite"><mpath href="#cp"/></animateMotion></circle>
+<g><circle class="halo" style="--d:0s" cx="60" cy="300" r="12"/><circle class="nd" cx="60" cy="300" r="12"/><text x="40" y="275">Sources</text></g>
+<g><circle class="halo" style="--d:.7s" cx="220" cy="210" r="12"/><circle class="nd" cx="220" cy="210" r="12"/><text x="168" y="186">Pipelines</text></g>
+<g><circle class="halo" style="--d:1.4s" cx="380" cy="110" r="12"/><circle class="nd" cx="380" cy="110" r="12"/><text x="336" y="86">Lakehouse</text></g>
+<g><circle class="halo" style="--d:2.1s" cx="490" cy="70" r="14"/><circle class="nd g" cx="490" cy="70" r="14"/><text x="404" y="38">Trusted reports</text></g>
+<circle class="nd" cx="130" cy="360" r="8"/><text x="146" y="365">SQL Server</text>
+<circle class="nd" cx="240" cy="320" r="8"/><text x="256" y="325">Quality checks</text>
+<circle class="nd" cx="420" cy="230" r="8"/><text x="436" y="235">Direct Lake</text>
+</svg>
+</div>
+<div class="who rise" style="--d:.3s">
+<span><b>Andrew Drumm</b>RRTS</span><span><b>Herwin Rayen</b>Prowesstics</span><span><b>Berwin</b>Prowesstics</span><span><b>Harish E G</b>Prowesstics</span>
+</div>
+</div>
+</section>
+
+<section class="slide" data-t="Last time">
+<style>
+.score{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.score .card{display:grid;gap:12px;align-content:start;position:relative;padding-top:22px}
+.score .num{position:absolute;right:18px;top:14px;font-size:40px;font-weight:700;color:var(--line);line-height:1}
+.thread{height:4px;border-radius:999px;background:var(--line);position:relative;overflow:hidden}
+.thread i{position:absolute;inset:0;width:0;border-radius:999px;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width 1.6s ease .3s}
+.in .thread i{width:100%}
+</style>
+<div class="frame"><i class="glow g1"></i>
+<div class="top"><div class="logo" role="img" aria-label="Prowesstics"></div><span class="tag">01 · What we said last time</span></div>
+<div class="head"><h2 class="rise">Four commitments from October, and where each one stands</h2><p class="sub rise" style="--d:.08s">We start where we left off: every item we put our name to, marked against its date.</p></div>
+<div class="thread"><i></i></div>
+<div class="grid score" id="score"></div>
+<p class="sm">Statuses are taken from the delivery tracker on the day of the meeting.</p>
+</div>
+</section>
+
+<section class="slide" data-t="Team split">
+<style>
+.split{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.stage{position:relative;height:270px;border-radius:16px;background:var(--bg);border:1px dashed var(--line)}
+.pd{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px;color:var(--navy);transition:left 1.1s cubic-bezier(.5,0,.2,1),top 1.1s cubic-bezier(.5,0,.2,1),background .6s;transition-delay:.9s;background:#B9C7DA;box-shadow:0 6px 14px rgba(10,31,68,.15)}
+.pd.p1{left:40%;top:52%}.pd.p2{left:60%;top:52%}.pd.p3{left:40%;top:76%}.pd.p4{left:60%;top:76%}
+.pd.lead{left:50%;top:25%;background:var(--navy);color:#fff;transition-delay:0s}
+.in .pd.p1{left:14%;top:58%;background:var(--teal)}.in .pd.p2{left:34%;top:58%;background:var(--teal)}
+.in .pd.p3{left:66%;top:58%;background:var(--gold)}.in .pd.p4{left:86%;top:58%;background:var(--gold)}
+.sl{position:absolute;font-size:14px;font-weight:500;transition:opacity .6s}
+.sl.pool{left:50%;top:90%;transform:translateX(-50%);color:var(--muted);opacity:1;transition-delay:.6s;white-space:nowrap}
+.in .sl.pool{opacity:0}
+.sl.t1,.sl.t2{top:72%;width:44%;text-align:center;line-height:1.35;opacity:0;transition-delay:1.9s}.sl.t1{left:2%;color:var(--tealink)}.sl.t2{right:2%;color:var(--goldink)}
+.in .sl.t1,.in .sl.t2{opacity:1}
+.sl.ld{left:50%;top:3%;transform:translateX(-50%);color:var(--muted);white-space:nowrap}
+.bar{display:flex;height:44px;border-radius:12px;overflow:hidden;background:var(--line)}
+.bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px;font-weight:500;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1);white-space:nowrap;overflow:hidden}
+.b1{background:var(--teal);color:var(--navy)}.b2{background:var(--gold);color:var(--navy)}.b3{background:light-dark(#AFC0D6,#3D5A88);color:var(--ink)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted)}.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+</style>
+<div class="frame"><i class="glow g2"></i>
+<div class="top"><div class="logo" role="img" aria-label="Prowesstics"></div><span class="tag">02 · Since the team split</span></div>
+<div class="head"><h2 class="rise">Two dedicated teams, and the roadmap got its time back</h2><p class="sub rise" style="--d:.08s">Until September, four engineers shared one pool, so every ad hoc request pulled from modernisation. Since October, each kind of work has its own owners.</p></div>
+<div class="grid split">
+<div class="card grid rise" style="gap:12px;--d:.15s">
+<h3>From one pool to two teams</h3>
+<div class="stage" role="img" aria-label="Four engineers in one pool split into two teams: Marwin and Fleming on modernisation, Ajitha and Dinesh on run and ad hoc, led by Berwin">
+<span class="sl ld">Berwin leads both</span>
+<span class="pd lead">B</span><span class="pd p1">M</span><span class="pd p2">F</span><span class="pd p3">A</span><span class="pd p4">D</span>
+<span class="sl pool">One shared pool</span><span class="sl t1">Modernise<br>Marwin, Fleming</span><span class="sl t2">Run and ad hoc<br>Ajitha, Dinesh</span>
+</div>
+<p class="sm" id="hitNote"></p>
+</div>
+<div class="card grid rise" style="gap:14px;--d:.25s;align-content:start">
+<h3>How the team's effort was split</h3>
+<div id="bars" class="grid" style="gap:14px"></div>
+<div class="legend"><span style="--c:var(--teal)">Modernisation roadmap</span><span style="--c:var(--gold)">Ad hoc and production</span><span style="--c:light-dark(#AFC0D6,#3D5A88)">Calls and coordination</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-t="What users feel">
+<style>
+.flows{display:grid;gap:12px}
+.flow{display:flex;align-items:center;flex-wrap:wrap;row-gap:10px}
+.fn{border-radius:14px;padding:10px 16px;font-size:15px;font-weight:500;border:1.5px solid var(--line);background:var(--card)}
+.fn.old{color:var(--muted);border-style:dashed;background:transparent}.fn.new{border-color:var(--teal);background:var(--soft)}.fn.end{border-color:var(--gold);background:var(--goldsoft)}
+.fa{display:flex;flex-direction:column;align-items:center;font-size:13px;color:var(--muted);padding:0 10px}
+.fa i{display:block;width:clamp(30px,6vw,84px);height:2px;background:var(--frame);position:relative;margin-top:5px;border-radius:2px}
+.fa i::after{content:"";position:absolute;right:-1px;top:-4px;border-left:8px solid var(--frame);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.fa.live i{background:var(--teal)}.fa.live i::after{border-left-color:var(--teal)}
+.fa.live i::before{content:"";position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:var(--gold);animation:flow 1.6s linear infinite}
+@keyframes flow{from{left:0}to{left:calc(100% - 10px)}}
+.fa.slow i{background:repeating-linear-gradient(90deg,var(--frame) 0 6px,transparent 6px 11px)}
+@media(max-width:600px){.flow{flex-direction:column;align-items:flex-start}.fa{flex-direction:row;gap:10px;padding:2px 0 2px 22px}.fa i{width:26px;transform:rotate(90deg);margin:10px 0}}
+.wins{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.pb{grid-column:1/-1;height:12px;border-radius:999px;background:var(--line);overflow:hidden}.pb i{display:block;height:100%;width:100%;border-radius:999px;background:var(--gold);transition:width 1.6s cubic-bezier(.2,.8,.2,1) .4s}
+.pb i.t{background:var(--teal)}
+.rlsr{display:flex;gap:8px;flex-wrap:wrap}
+.rlsr span{width:44px;height:44px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;color:var(--tealink);opacity:0;transform:scale(.6);transition:opacity .4s,transform .4s cubic-bezier(.2,1.6,.4,1);transition-delay:calc(.4s + var(--i)*.12s)}
+.in .rlsr span{opacity:1;transform:none}
+.rlsr svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<div class="frame"><i class="glow g1"></i>
+<div class="top"><div class="logo" role="img" aria-label="Prowesstics"></div><span class="tag">03 · What users feel today</span></div>
+<div class="head"><h2 class="rise">Reports are faster, and access control now ships with the model</h2><p class="sub rise" style="--d:.08s">These are the changes people notice without being shown a slide.</p></div>
+<div class="card flows rise" style="--d:.15s">
+<p class="lbl">Before: data copied, then refreshed</p>
+<div class="flow"><span class="fn old">SQL Server</span><span class="fa slow">copy<i></i></span><span class="fn old">SSAS / Import model</span><span class="fa slow">refresh<i></i></span><span class="fn old">Report</span></div>
+<p class="lbl" style="margin-top:6px">Now: data read where it sits</p>
+<div class="flow"><span class="fn new">Lakehouse tables</span><span class="fa live">Direct Lake<i></i></span><span class="fn new">Semantic model</span><span class="fa live">read<i></i></span><span class="fn end">Report</span></div>
+</div>
+<div class="grid wins">
+<div class="card grid rise" style="gap:12px;--d:.25s;align-content:start"><div style="display:flex;gap:12px;align-items:center"><span class="ic" data-ic="bolt"></span><h3>Slowest reports, tuned at the procedure</h3></div><div id="perf" class="grid" style="gap:12px"></div></div>
+<div class="card grid rise" style="gap:12px;--d:.35s;align-content:start"><div style="display:flex;gap:12px;align-items:center"><span class="ic" data-ic="lock"></span><h3>Row-level security, done where it was hardest</h3></div><p>Restricting users used to be complex and fragile. It now deploys as a role with the model and is tested as a role, not as yourself.</p><div class="rlsr" id="rlsr" aria-label="Six reports secured in Phase 1"></div><p><span class="chip c-done stamp"><span class="dot"></span>Phase 1: 6 reports · 24 Nov to 11 Dec</span></p></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-t="Estate map">
+<style>
+.rings{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.ring{display:grid;justify-items:center;gap:8px;text-align:center}
+.ring .rw{position:relative;width:150px;height:150px}
+.ring svg{width:150px;height:150px}
+.ring .rv{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700}
+.arc{transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1) .3s}
+.known{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.known .card{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px}
+</style>
+<div class="frame"><i class="glow g2"></i>
+<div class="top"><div class="logo" role="img" aria-label="Prowesstics"></div><span class="tag">04 · The estate map</span></div>
+<div class="head"><h2 class="rise">How much of the estate has moved, and what is still in flight</h2><p class="sub rise" style="--d:.08s">Counts come straight from the delivery tracker.</p></div>
+<div class="grid rings" id="rings"></div>
+<div class="grid known" id="known"></div>
+</div>
+</section>
+
+<section class="slide" data-t="Till April">
+<style>
+.track{position:relative;padding:8px 6px 0}
+.track .tl{position:absolute;left:20px;right:20px;top:27px;height:4px;border-radius:999px;background:var(--line)}
+.track .tf{position:absolute;left:20px;top:27px;height:4px;border-radius:999px;background:linear-gradient(90deg,var(--teal),var(--gold));width:0;transition:width 2s ease .3s}
+.in .track .tf{width:calc(100% - 40px)}
+.nodes{position:relative;display:flex;justify-content:space-between}
+.nodes b{width:42px;height:42px;border-radius:50%;background:var(--card);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--muted);transition:background .4s,border-color .4s,color .4s,transform .3s;transition-delay:calc(.3s + var(--i)*.18s)}
+.in .nodes b{border-color:var(--teal);color:var(--tealink)}
+.nodes b.hl{background:var(--gold);border-color:var(--gold);color:var(--navy);transform:scale(1.15);transition-delay:0s}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:6px}
+.mand{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.mc{display:grid;gap:8px;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%}
+.mc .why{max-height:0;overflow:hidden;opacity:0;color:var(--muted);font-size:15px;transition:max-height .4s ease,opacity .3s,padding .3s;border-top:1px solid transparent}
+.mc[aria-expanded=true]{border-color:var(--gold)}.mc[aria-expanded=true] .why{max-height:140px;opacity:1;padding-top:8px;border-top-color:var(--line)}
+.mc .row{display:flex;gap:12px;align-items:center}
+.mc .n{width:32px;height:32px;border-radius:50%;background:var(--soft);color:var(--tealink);display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex:none}
+@media(max-width:700px){.nodes b{width:26px;height:26px;font-size:12px}.track .tl,.track .tf{top:19px}}
+</style>
+<div class="frame"><i class="glow g1"></i>
+<div class="top"><div class="logo" role="img" aria-label="Prowesstics"></div><span class="tag">05 · Till April</span></div>
+<div class="head"><h2 class="rise">Ten things that finish the migration properly</h2><p class="sub rise" style="--d:.08s">Moving a report is not the same as retiring the old path. Tap any item to see what it protects.</p></div>
+<div class="track rise" style="--d:.12s"><div class="tl"></div><div class="tf"></div><div class="nodes" id="nodes"></div><div class="ends"><span>December 2026</span><span>April 2027</span></div></div>
+<div class="grid mand" id="mand"></div>
+</div>
+</section>
+
+<section class="slide" data-t="Procedure standard">
+<style>
+.layers{display:flex;align-items:center;flex-wrap:wrap;row-gap:12px;justify-content:center}
+.ly{border-radius:14px;padding:10px 18px;font-weight:500;font-size:15px;background:var(--card);border:1.5px solid var(--line);display:flex;gap:10px;align-items:center}
+.ly .ic{width:30px;height:30px;border-radius:9px}.ly .ic svg{width:17px;height:17px}
+.gate{display:flex;flex-direction:column;align-items:center;padding:0 8px;font-size:13px;color:var(--muted)}
+.gate i{display:block;width:clamp(28px,5vw,70px);height:2px;border-radius:2px;background:var(--teal);position:relative;margin-top:5px}
+.gate i::before{content:"";position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:var(--gold);animation:flow 1.8s linear infinite}
+.std{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.std .card{display:grid;gap:12px;align-content:start}
+.std ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.std li{display:flex;gap:10px;align-items:flex-start;font-size:16px}
+.std li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:6px;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231F6A73' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/12px no-repeat}
+.std .card h3{display:flex;gap:12px;align-items:center}
+</style>
+<div class="frame"><i class="glow g2"></i>
+<div class="top"><div class="logo" role="img" aria-label="Prowesstics"></div><span class="tag">06 · One standard for every stored procedure</span></div>
+<div class="head"><h2 class="rise">No leaks, one version of the logic, one way to build</h2><p class="sub rise" style="--d:.08s">RLS protects the model. The procedures behind it need the same discipline, or data and logic find another way out.</p></div>
+<div class="layers rise" style="--d:.12s" aria-label="Procedure layers: staging, integration, reporting">
+<span class="ly"><span class="ic" data-ic="db"></span>Staging</span><span class="gate">checked<i></i></span><span class="ly"><span class="ic" data-ic="layers"></span>Integration</span><span class="gate">governed<i></i></span><span class="ly"><span class="ic gd" data-ic="chart"></span>Reporting</span>
+</div>
+<div class="grid std">
+<div class="card rise" style="--d:.2s"><h3><span class="ic gd" data-ic="shield"></span>Stop data leakage</h3><ul>
+<li>Users get execute rights on procedures, never direct read on raw tables</li>
+<li>Any procedure that feeds an export or extract applies the same access rules as the model</li>
+<li>Parameterised SQL only, no string-built dynamic queries</li>
+<li>No hard-coded filters that quietly bypass row-level security</li></ul></div>
+<div class="card rise" style="--d:.3s"><h3><span class="ic" data-ic="link"></span>Stop logic leakage</h3><ul>
+<li>One owned definition for each business rule: customer, lane, revenue, yield</li>
+<li>Find and retire duplicate or unused procedures from the inventory</li>
+<li>No SELECT *, explicit columns, so schema changes cannot silently break numbers</li>
+<li>Reconciliation checks on every procedure that feeds a report</li></ul></div>
+<div class="card rise" style="--d:.4s"><h3><span class="ic nv" data-ic="branch"></span>Structure that lasts</h3><ul>
+<li>Layered naming: staging, integration, reporting</li>
+<li>Every procedure in Git, reviewed before release</li>
+<li>Standard error handling and a run log for every execution</li>
+<li>Re-runnable loads, plus a header stating owner, purpose and inputs</li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-t="April simulator">
+<style>
+.simg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}
+@media(max-width:900px){.simg{grid-template-columns:minmax(0,1fr)}}
+.gauge{width:100%;max-width:340px;justify-self:center}
+.gauge .gt{fill:none;stroke:var(--line);stroke-width:22;stroke-linecap:round}
+.gauge .gv{fill:none;stroke:url(#gg);stroke-width:22;stroke-linecap:round;transition:stroke-dashoffset .5s cubic-bezier(.2,.8,.2,1)}
+.gauge text{font:700 40px "Avenir",sans-serif;fill:var(--ink)}
+.gauge .gs{font:500 14px "Avenir",sans-serif;fill:var(--muted)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:999px;background:linear-gradient(90deg,var(--teal) var(--p),var(--line) var(--p))}
+input[type=range]::-moz-range-track{height:10px;border-radius:999px;background:linear-gradient(90deg,var(--teal) var(--p),var(--line) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-10px;border-radius:50%;background:var(--gold);border:4px solid var(--card);box-shadow:0 4px 12px rgba(10,31,68,.3)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--gold);border:4px solid var(--card)}
+input[type=range]:focus-visible{outline:3px solid var(--teal);outline-offset:4px;border-radius:12px}
+.cal{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.cal span{border-radius:10px;padding:8px 0;text-align:center;font-size:13px;font-weight:500;background:var(--bg);border:1px solid var(--line);color:var(--muted);transition:background .35s,color .35s,border-color .35s}
+.cal span.on{background:var(--soft);color:var(--tealink);border-color:var(--teal)}
+.cal span.end{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+@media(max-width:600px){.cal{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.flip{display:inline-block;animation:flip .45s ease}
+@keyframes flip{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.ill{display:none}.ill.show{display:inline-flex}
+</style>
+<div class="frame"><i class="glow g1"></i>
+<div class="top"><div class="logo" role="img" aria-label="Prowesstics"></div><span class="tag">07 · Why April</span></div>
+<div class="head"><h2 class="rise">April follows from the work left and the time the team gets for it</h2><p class="sub rise" style="--d:.08s">Move the slider. It sets how much of the team's week goes to modernisation, and the finish date follows.</p></div>
+<div class="simg">
+<div class="card grid rise" style="gap:14px;--d:.15s">
+<svg class="gauge" viewBox="0 0 240 150" role="img" aria-label="Share of effort on modernisation">
+<defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#5BB4BC"/><stop offset="1" stop-color="#E8B452"/></linearGradient></defs>
+<path class="gt" d="M30 125 A90 90 0 0 1 210 125"/><path class="gv" id="gv" d="M30 125 A90 90 0 0 1 210 125" stroke-dasharray="282.7" stroke-dashoffset="282.7"/>
+<text x="120" y="112" text-anchor="middle" id="gtx"></text><text class="gs" x="120" y="140" text-anchor="middle">of effort on modernisation</text>
+</svg>
+<label for="sh" class="lbl">Drag to change the team's focus</label>
+<input id="sh" type="range" min="25" max="90" step="5">
+<p class="sm">Remaining work: <b id="rem"></b> units · Full-team pace: <b id="pace"></b> units a month</p>
+</div>
+<div class="card grid rise" style="gap:14px;align-content:center;text-align:center;justify-items:center;--d:.25s">
+<p class="lbl">Migration completes around</p>
+<p class="big"><span id="fin"></span></p>
+<p class="sm" id="finSub"></p>
+<div class="cal" id="cal" style="width:100%"></div>
+<span class="chip c-wait ill" id="ill">Illustrative until tracker figures are loaded</span>
+</div>
+</div>
+</div>
+</section>
+
+<section class="slide" data-t="Maturity ladder">
+<style>
+.lad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end;position:relative}
+.rung{font:inherit;color:inherit;cursor:pointer;border:1.5px solid var(--line);background:var(--card);border-radius:18px;padding:14px;text-align:left;display:grid;gap:6px;align-content:start;height:var(--h);box-shadow:var(--sh);transform-origin:bottom;transform:scaleY(.2);opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s,border-color .3s,background .3s;transition-delay:calc(var(--i)*.12s)}
+.in .rung{transform:none;opacity:1}
+.rung[aria-pressed=true]{border-color:var(--teal);background:var(--soft)}
+.rung:nth-child(5){background:var(--navy);color:#fff;border-color:var(--navy)}.rung:nth-child(5) .k{color:#C9D7E7}
+.rung:nth-child(5)[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:2px}
+.rung .k{font-size:14px;color:var(--muted)}
+.flag{display:inline-flex;align-self:start;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.rdet{display:flex;gap:16px;align-items:flex-start}
+.rdet>div{display:grid;gap:8px}
+@media(max-width:700px){.lad{grid-template-columns:minmax(0,1fr)}.rung{height:auto}}
+</style>
+<div class="frame"><i class="glow g2"></i>
+<div class="top"><div class="logo" role="img" aria-label="Prowesstics"></div><span class="tag">08 · The maturity ladder</span></div>
+<div class="head"><h2 class="rise">Migrated is the first rung, not the top one</h2><p class="sub rise" style="--d:.08s">Tap a rung to see what it means and what gets RRTS there.</p></div>
+<div class="lad" id="lad"></div>
+<div class="card rdet rise" id="rdet" style="--d:.5s"></div>
+</div>
+</section>
+
+<section class="slide" data-t="After April">
+<style>
+.chev{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.aft{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:1000px){.aft,.chev{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.aft,.chev{grid-template-columns:minmax(0,1fr)}}
+.ch{border-radius:14px;padding:12px 16px;display:flex;gap:10px;align-items:center;font-weight:700;position:relative}
+.ch .ic{width:32px;height:32px;border-radius:10px}.ch .ic svg{width:18px;height:18px}
+.ch:nth-child(1){background:var(--soft)}.ch:nth-child(2){background:var(--goldsoft)}.ch:nth-child(3){background:light-dark(#E3E9F3,#1A3462)}.ch:nth-child(4){background:var(--navy);color:#fff}
+.ch:not(:last-child)::after{content:"";position:absolute;right:-12px;top:50%;width:10px;height:10px;margin-top:-5px;border-top:2.5px solid var(--frame);border-right:2.5px solid var(--frame);border-radius:2px;transform:rotate(45deg)}
+@media(max-width:1000px){.ch::after{display:none}}
+.col{display:grid;gap:10px;align-content:start}
+.it{padding:12px 14px}.it p:last-child{font-size:15px;color:var(--muted)}
+.cont{background:var(--goldsoft);border-color:transparent;display:flex;gap:14px;align-items:center}
+</style>
+<div class="frame"><i class="glow g1"></i>
+<div class="top"><div class="logo" role="img" aria-label="Prowesstics"></div><span class="tag">09 · After April</span></div>
+<div class="head"><h2 class="rise">The next twelve months: stable, optimised, governed, ready</h2><p class="sub rise" style="--d:.08s">Every item below needs an owner the day the last report moves.</p></div>
+<div class="chev rise" id="chev" style="--d:.12s"></div>
+<div class="aft" id="aft"></div>
+<div class="card cont rise" style="--d:.6s"><span class="ic gd" data-ic="users"></span><p><b>Continuity matters here.</b> A year of RRTS context (legacy logic, edge cases, the fixes behind them) stays with the platform instead of being relearned.</p></div>
+</div>
+</section>
+
+<section class="slide" data-t="Where it leads">
+<style>
+.val{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:end}
+@media(max-width:900px){.val{grid-template-columns:minmax(0,1fr)}.vs{padding-top:0!important}}
+.vs{display:grid;gap:10px;align-content:start}
+.vs:nth-child(2){padding-top:28px}.vs:nth-child(3){padding-top:56px}
+.vs>h3{padding:12px 16px;border-radius:14px;display:flex;gap:10px;align-items:center}
+.vs:nth-child(1)>h3{background:var(--soft)}.vs:nth-child(2)>h3{background:var(--goldsoft)}.vs:nth-child(3)>h3{background:var(--navy);color:#fff}
+.uc{font:inherit;color:inherit;text-align:left;cursor:pointer;display:grid;gap:4px;width:100%;position:relative}
+.uc p{font-size:15px;color:var(--muted)}
+.uc[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset,var(--sh)}
+.uc[aria-pressed=true]::after{content:"Picked";position:absolute;right:12px;top:12px;font-size:13px;font-weight:500;background:var(--gold);color:var(--navy);border-radius:999px;padding:2px 10px;animation:flip .35s ease}
+.uc b{padding-right:64px}
+</style>
+<div class="frame"><i class="glow g2"></i>
+<div class="top"><div class="logo" role="img" aria-label="Prowesstics"></div><span class="tag">10 · Where a trusted platform leads</span></div>
+<div class="head"><h2 class="rise">Each stage needs the one before it</h2><p class="sub rise" style="--d:.08s">Options for RRTS to choose from, not commitments. Pick the two that would matter most next year: <b id="pk">0 of 2 picked</b></p></div>
+<div class="val" id="val"></div>
+</div>
+</section>
+
+<section class="slide" data-t="Your priorities">
+<style>
+.board{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:1000px){.board{grid-template-columns:minmax(0,1fr)}}
+.pool,.lane{display:grid;gap:8px;align-content:start}
+.lane{background:var(--card);border:1.5px dashed var(--frame);border-radius:18px;padding:12px;min-height:180px}
+.lane h3,.pool h3{font-size:17px;display:flex;justify-content:space-between;align-items:center}
+.lane h3 em{font-style:normal;font-size:14px;min-width:28px;height:28px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;background:var(--soft);color:var(--tealink)}
+.lane.l1 h3 em{background:var(--gold);color:var(--navy)}
+.pi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:8px;animation:flip .35s ease}
+.lane .pi{background:var(--soft);border-color:transparent}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{min-height:36px;min-width:44px;border-radius:999px;border:1.5px solid var(--frame);background:transparent;color:var(--ink);font:inherit;font-size:14px;padding:4px 12px;cursor:pointer;transition:background .2s,color .2s}
+.seg button:hover{border-color:var(--teal)}
+.seg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+</style>
+<div class="frame"><i class="glow g1"></i>
+<div class="top"><div class="logo" role="img" aria-label="Prowesstics"></div><span class="tag">11 · Your priorities</span></div>
+<div class="head"><h2 class="rise">Andrew, where would you place each of these?</h2><p class="sub rise" style="--d:.08s">Your answers shape the roadmap we bring back. Nothing is fixed until we agree it together.</p></div>
+<div class="board" id="board"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="copy">Copy the summary</button><button class="btn ghost" id="reset">Clear the board</button><span class="sm" id="cmsg" style="align-self:center"></span></div>
+</div>
+</section>
+
+<section class="slide" data-t="Close">
+<style>
+.close{justify-content:space-between}
+.asks{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.asks .card{background:#112B5A;border-color:#36507D;color:#EAF1F8;box-shadow:none;display:grid;gap:10px}
+.asks .lbl{color:var(--gold)}
+.asks .ic{background:#0A1F44;color:var(--gold)}
+.close h1{max-width:22ch}
+.close h1 span{color:var(--gold)}
+</style>
+<div class="frame dark close"><i class="glow g1"></i><i class="glow g2"></i>
+<div class="top"><div class="logo" role="img" aria-label="Prowesstics"></div><span class="tag">12 · Next step</span></div>
+<h1 class="rise">April gets you migrated. <span>The next twelve months get you trusted, efficient and ready for AI.</span></h1>
+<div class="grid asks">
+<div class="card rise" style="--d:.15s"><span class="ic" data-ic="users"></span><p class="lbl">One ask</p><p>A joint working session to shape the 2027 roadmap from today's board.</p></div>
+<div class="card rise" style="--d:.25s"><span class="ic" data-ic="map"></span><p class="lbl">From us</p><p>A written roadmap built on your priorities, shared through the usual channel.</p></div>
+<div class="card rise" style="--d:.35s"><span class="ic" data-ic="check"></span><p class="lbl">Meanwhile</p><p>Same team structure, same rhythm, every committed date tracked in the open.</p></div>
+</div>
+</div>
+</section>
+
+</main>
+
+<nav class="rib" aria-label="Deck navigation">
+<button class="nav" id="prev" aria-label="Previous scene">‹</button>
+<div class="chap" id="chap"></div>
+<span class="cnt" id="cnt"></span>
+<button class="nav" id="next" aria-label="Next scene">›</button>
+<button class="nav" id="nb" aria-label="Presenter notes" title="Presenter notes (N)" style="font-size:15px">N</button>
+</nav>
+<aside class="notes" id="notes" aria-live="polite"></aside>
+
+<script>
+{
+/* Fill from Berwin's tracker. null shows an "awaiting data" chip; nothing is invented. */
+const DATA={
+  lastTime:[
+    {t:"Line-Haul model on the committed plan",d:"Committed date: 4 Dec 2026",s:null,ic:"truck"},
+    {t:"Two dedicated teams: modernise and run",d:"In place from October 2026",s:"done",ic:"users"},
+    {t:"6-week backlog audit focused on data quality",d:"Running alongside delivery",s:null,ic:"search"},
+    {t:"Four optional value use cases, dated",d:"Proposed: 7 Dec, 11 Jan, 1 Feb, 15 Feb",s:null,ic:"spark"}
+  ],
+  hits:null, /* e.g. {met:7,total:7} committed dates met since October */
+  split:[
+    {m:"September",r:37,a:41,c:22},
+    {m:"October",r:null,a:null,c:null},
+    {m:"November",r:null,a:null,c:null}
+  ],
+  perf:[{n:"CustomerOverview",b:null,a:null},{n:"LinehaulKPITrends",b:null,a:null}], /* seconds */
+  rings:[
+    {k:"Reports migrated",d:null,t:null},
+    {k:"Stored procedures converted",d:null,t:null},
+    {k:"Semantic models on Direct Lake",d:null,t:null},
+    {k:"Reports under RLS",d:6,t:null}
+  ],
+  known:[{n:"Sales Model",s:"done",l:"In production"},{n:"Line-Haul model",s:"prog",l:"In flight"},{n:"RLS Phase 1",s:"prog",l:"24 Nov to 11 Dec"},{n:"RLS Phase 2",s:null,l:"Scope from tracker"}],
+  sim:{remaining:null,pace:null,share:null,start:[2026,11,15]} /* start = 15 Dec 2026 (month index from 0) */
+};
+const SIM_ILL={remaining:40,pace:16,share:65};
+
+const ICONS={
+ bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+ db:'<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/>',
+ layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+ link:'<path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/>',
+ branch:'<circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 7.5v9M18 10.5c0 4-6 3-11.5 6"/>',
+ users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.8c1.9.8 3.1 2.6 3.5 5.2"/>',
+ truck:'<rect x="2" y="6" width="12" height="10" rx="2"/><path d="M14 9h4l3 3.5V16h-7z"/><circle cx="6.5" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/>',
+ search:'<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/>',
+ check:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',map:'<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',
+ gauge:'<path d="M4 18a8 8 0 1116 0"/><path d="M12 18l4-6"/>',flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'};
+const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]||''}</svg>`;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const wait='<span class="chip c-wait">Awaiting tracker data</span>';
+const st={done:['c-done','Delivered'],prog:['c-prog','In progress'],moved:['c-moved','Moved']};
+const chip=(s,d)=>s&&st[s]?`<span class="chip stamp ${st[s][0]}" style="--d:${d||0}s"><span class="dot"></span>${st[s][1]}</span>`:wait;
+
+$('#score').innerHTML=DATA.lastTime.map((x,i)=>`<div class="card rise lift" style="--d:${.15+i*.1}s"><span class="num">${i+1}</span><span class="ic${i%2?' gd':''}">${ic(x.ic)}</span><h3>${esc(x.t)}</h3><p class="sm">${esc(x.d)}</p><div>${chip(x.s,i*.15)}</div></div>`).join('');
+
+$('#bars').innerHTML=DATA.split.map(x=>x.r==null?`<div class="grid" style="gap:6px"><p class="lbl">${esc(x.m)}</p>${wait}</div>`:
+ `<div class="grid" style="gap:6px"><p class="lbl">${esc(x.m)}</p><div class="bar" role="img" aria-label="${esc(x.m)}: ${x.r}% roadmap, ${x.a}% ad hoc and production, ${x.c}% calls"><i class="b1" data-w="${x.r}">${x.r}%</i><i class="b2" data-w="${x.a}">${x.a}%</i><i class="b3" data-w="${x.c}">${x.c}%</i></div></div>`).join('');
+$('#hitNote').innerHTML=DATA.hits?`Since the split: <b>${DATA.hits.met} of ${DATA.hits.total}</b> committed dates met.`:'Committed dates met since the split: '+wait;
+
+$('#perf').innerHTML=DATA.perf.map(p=>p.b==null?`<div class="prow"><span>${esc(p.n)}</span>${wait}</div>`:
+ `<div class="prow"><span>${esc(p.n)}</span><span class="lbl">${p.b}s to <b style="color:var(--ink)">${p.a}s</b></span><div class="pb"><i class="t" data-w="${Math.max(4,Math.round(p.a/p.b*100))}"></i></div></div>`).join('');
+$('#rlsr').innerHTML=Array.from({length:6},(_,i)=>`<span style="--i:${i}">${ic('lock')}</span>`).join('');
+
+$('#rings').innerHTML=DATA.rings.map((r,i)=>{
+ const has=r.d!=null&&r.t!=null,C=2*Math.PI*58,pc=has?r.d/r.t:0;
+ return `<div class="card ring rise" style="--d:${.1+i*.1}s"><div class="rw"><svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="58" fill="none" stroke="var(--line)" stroke-width="14"/><circle class="arc" cx="75" cy="75" r="58" fill="none" stroke="${i%2?'var(--gold)':'var(--teal)'}" stroke-width="14" stroke-linecap="round" transform="rotate(-90 75 75)" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-o="${C*(1-pc)}"/></svg><span class="rv">${has?`<span data-count="${r.d}">0</span>&nbsp;/&nbsp;${esc(r.t)}`:(r.d!=null?`<span data-count="${r.d}">0</span>`:'')}</span></div><p class="lbl">${esc(r.k)}</p>${has?'':(r.d!=null?'<span class="sm">Total from tracker</span>':wait)}</div>`}).join('');
+$('#known').innerHTML=DATA.known.map((k,i)=>`<div class="card rise lift" style="--d:${.4+i*.08}s"><span><b style="font-weight:500">${esc(k.n)}</b><br><span class="sm">${esc(k.l)}</span></span>${chip(k.s,.3+i*.1)}</div>`).join('');
+
+const MAND=[
+ ["Finish the remaining models and reports","Anything left on legacy keeps SQL Server and SSAS on the critical path."],
+ ["Roll RLS Phase 2 to every remaining report","A report without RLS cannot go to users who should see only their own data. That is a security and audit exposure."],
+ ["Run old and new side by side, and reconcile","Numbers matched and signed off per report. One mismatch found by a user, and trust in the new reports drops."],
+ ["Convert the procedures behind migrated reports","While legacy procedures feed Fabric, the evening failure window still reaches the new reports."],
+ ["Make Direct Lake production-ready","V-Order and table maintenance, with guardrails against DirectQuery fallback, so speed holds as data grows."],
+ ["Baseline and monitor capacity before cutover","Unwatched capacity throttles on a busy day, and every report slows at once."],
+ ["Dev, Test and Prod with Git integration","Every change tested before users see it, and reversible if it breaks."],
+ ["Plan cutover and retire legacy","SSAS models, agent jobs and packages retired on dates. Running both doubles cost and keeps two versions of the truth."],
+ ["Hand over lineage, data dictionary and runbooks","The RRTS BI team can operate and extend what was built."],
+ ["Business UAT and hypercare after cutover","Users sign off before go-live, and the team stays close in the first weeks."]];
+$('#nodes').innerHTML=MAND.map((m,i)=>`<b style="--i:${i}" title="${esc(m[0])}">${i+1}</b>`).join('');
+$('#mand').innerHTML=MAND.map((m,i)=>`<button class="card mc rise" style="--d:${.2+i*.05}s" aria-expanded="false" data-i="${i}"><span class="row"><span class="n">${i+1}</span><h3>${esc(m[0])}</h3></span><span class="why">${esc(m[1])}</span></button>`).join('');
+$('#mand').addEventListener('click',e=>{const b=e.target.closest('.mc');if(!b)return;const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',open);
+ document.querySelectorAll('#nodes b')[b.dataset.i].classList.toggle('hl',open)});
+
+/* simulator */
+const sim=DATA.sim.remaining!=null&&DATA.sim.pace!=null?DATA.sim:null, S=sim||SIM_ILL;
+$('#ill').classList.toggle('show',!sim);
+const sh=$('#sh');sh.value=(sim&&sim.share)||S.share;
+$('#rem').textContent=S.remaining;$('#pace').textContent=S.pace;
+const st0=new Date(DATA.sim.start[0],DATA.sim.start[1],DATA.sim.start[2]);
+const MON=Array.from({length:10},(_,i)=>new Date(st0.getFullYear(),st0.getMonth()+i,1));
+$('#cal').innerHTML=MON.map(d=>`<span>${esc(d.toLocaleDateString('en-GB',{month:'short'}))}</span>`).join('');
+let lastFin='';
+const runSim=()=>{const s=+sh.value,mo=S.remaining/(S.pace*s/100),end=new Date(st0.getTime()+mo*30.44*864e5);
+ sh.style.setProperty('--p',((s-25)/65*100)+'%');
+ $('#gv').style.strokeDashoffset=282.7*(1-s/100);$('#gtx').textContent=s+'%';
+ const f=end.toLocaleDateString('en-GB',{month:'long'});
+ if(f!==lastFin){$('#fin').innerHTML=`<span class="flip">${esc(f)}</span>`;lastFin=f}
+ $('#finSub').textContent=`${mo.toFixed(1)} months from mid December, with ${100-s}% of effort on ad hoc, production and calls`;
+ const ei=(end.getFullYear()-st0.getFullYear())*12+end.getMonth()-st0.getMonth();
+ document.querySelectorAll('#cal span').forEach((c,i)=>{c.className=i===ei?'end':i<ei?'on':''})};
+sh.addEventListener('input',runSim);runSim();
+
+/* ladder */
+const LAD=[
+ ["Migrated","Every report runs on Fabric. Legacy still on.","RRTS today: finishing by April","flag",
+  "The Till April list: remaining models, RLS Phase 2, reconciliation, cutover and legacy retirement."],
+ ["Stable","Runs through peak season and year-end without firefighting.",null,"check",
+  "Hypercare, production support with clear SLAs, evening window cover, automated data-quality and freshness alerts."],
+ ["Optimised","Fast and cost-efficient by design, not by luck.",null,"gauge",
+  "Every procedure optimised to one standard, the Sales model approach across all models, capacity cost control."],
+ ["Governed","Secure, auditable, changed safely.",null,"shield",
+  "RLS everywhere, access reviews and lineage, Git and CI/CD with data regression tests, Fabric releases adopted safely, certified self-service."],
+ ["AI-ready","Trusted data that analytics and AI can build on.",null,"spark",
+  "A clean warehouse layer with shared customer, lane, terminal and date dimensions, so forecasting and optimisation start from one truth."]];
+$('#lad').innerHTML=LAD.map((r,i)=>`<button class="rung" style="--h:${130+i*38}px;--i:${i}" aria-pressed="${i===0}" data-i="${i}"><span class="k">Rung ${i+1}</span><h3>${esc(r[0])}</h3>${r[2]?`<span class="chip c-prog flag"><span class="dot"></span>${esc(r[2])}</span>`:''}</button>`).join('');
+const showR=i=>{document.querySelectorAll('.rung').forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));const r=LAD[i];
+ $('#rdet').innerHTML=`<span class="ic${i>2?' nv':''}">${ic(r[3])}</span><div><h3>${esc(r[0])}: ${esc(r[1])}</h3><p>What gets RRTS there: ${esc(r[4])}</p></div>`;
+ $('#rdet').firstElementChild.animate&&$('#rdet').animate([{opacity:.3,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:300,easing:'ease-out'})};
+$('#lad').addEventListener('click',e=>{const b=e.target.closest('.rung');if(b)showR(b.dataset.i)});showR(0);
+
+/* after April */
+const AFT=[
+ ["Stable","check",[["Peak season and year-end on the new stack","The first real stress test, carried by the team that built it."],["Production support with clear SLAs","Including cover for the 5 PM to 1 AM CT window."],["Data quality and monitoring","Freshness, volume and anomaly alerts before a user notices."]]],
+ ["Optimised","gauge",[["Every stored procedure to one standard","Set-based rewrites, logic moved into versioned pipelines."],["Sales model approach across all models","One warehouse layer, shared dimensions, one version of the truth."],["Capacity cost control","Optimisation, scheduling and cost per report on Fabric."]]],
+ ["Governed","shield",[["Security and governance at full scale","RLS on every report, access reviews, lineage."],["CI/CD and data regression tests","Extending today's automated testing to the data itself."],["Fabric releases adopted safely","Monthly platform changes evaluated and tested before production."],["Certified self-service","Trusted datasets and training, without new copies of the logic."]]],
+ ["AI-ready","spark",[["Foundation for analytics and AI","Forecasting, optimisation and document AI on trusted data."]]]];
+$('#chev').innerHTML=AFT.map((c,i)=>`<div class="ch"><span class="ic${i===3?' nv':i===1?' gd':''}" ${i===3?'style="background:#112B5A"':''}>${ic(c[1])}</span>${esc(c[0])}</div>`).join('');
+$('#aft').innerHTML=AFT.map((c,j)=>`<div class="col">${c[2].map((x,i)=>`<div class="card it rise lift" style="--d:${.2+j*.1+i*.06}s"><p><b style="font-weight:500">${esc(x[0])}</b></p><p>${esc(x[1])}</p></div>`).join('')}</div>`).join('');
+
+/* value ladder */
+const VAL=[
+ ["Describe and diagnose","eye",[["Cost-to-serve by lane and customer","Which lanes and accounts make or lose money."],["Revenue leakage detection","Billed against BOL, reweigh, reclass and accessorial records."],["Data-quality anomaly alerts","Broken feeds and odd volumes caught early."]]],
+ ["Predict","chart",[["Volume forecasting by lane and terminal","Capacity, trailer and staffing plans ahead of peaks."],["Service failure prediction","Late shipments flagged while there is time to act."],["Customer churn early warning","Shrinking accounts spotted before they leave."],["Segmentation and share of wallet","Where customers have room to grow."]]],
+ ["Recommend and automate","spark",[["Quote intelligence","Win and loss patterns by lane, a rate band per quote."],["Linehaul load and network optimisation","Better trailer fill and fewer empty miles, with open-source solvers."],["Document AI for BOLs","Structured data from paperwork, human review when unsure."],["Plain-English report assistant","Questions asked of trusted models in plain language."]]]];
+let picks=[],prio={};
+try{const s=JSON.parse(localStorage.getItem('rrts-cm-dec26')||'{}');picks=s.picks||[];prio=s.prio||{}}catch(e){}
+const save=()=>{try{localStorage.setItem('rrts-cm-dec26',JSON.stringify({picks,prio}))}catch(e){}};
+$('#val').innerHTML=VAL.map((c,j)=>`<div class="vs rise" style="--d:${.15+j*.12}s"><h3><span class="ic${j===2?' nv':j===1?' gd':''}" ${j===2?'style="background:#112B5A"':''}>${ic(c[1])}</span>${esc(c[0])}</h3>${c[2].map(x=>`<button class="card uc" aria-pressed="false" data-k="${esc(x[0])}"><b style="font-weight:500">${esc(x[0])}</b><p>${esc(x[1])}</p></button>`).join('')}</div>`).join('');
+const drawVal=()=>{document.querySelectorAll('.uc').forEach(b=>b.setAttribute('aria-pressed',picks.includes(b.dataset.k)));$('#pk').textContent=picks.length+' of 2 picked'};
+$('#val').addEventListener('click',e=>{const b=e.target.closest('.uc');if(!b)return;const k=b.dataset.k;
+ if(picks.includes(k))picks=picks.filter(x=>x!==k);else{if(picks.length>=2)picks.shift();picks.push(k)}save();drawVal()});drawVal();
+
+/* priority board */
+const ITEMS=AFT.flatMap(c=>c[2].map(x=>x[0])),LANES=[["now","Now"],["next","Next"],["later","Later"]];
+const card=k=>`<div class="pi"><span>${esc(k)}</span><div class="seg">${LANES.map(l=>`<button class="${prio[k]===l[0]?'on':''}" data-k="${esc(k)}" data-l="${l[0]}">${l[1]}</button>`).join('')}</div></div>`;
+const drawB=()=>{const pool=ITEMS.filter(k=>!prio[k]);
+ $('#board').innerHTML=`<div class="pool"><h3>To place <span class="sm">${pool.length} left</span></h3>${pool.map(card).join('')||'<p class="sm">Every item is placed.</p>'}</div>`+
+ LANES.map((l,i)=>{const its=ITEMS.filter(k=>prio[k]===l[0]);return `<div class="lane l${i+1}"><h3>${l[1]}<em>${its.length}</em></h3>${its.map(card).join('')}</div>`}).join('')};
+$('#board').addEventListener('click',e=>{const b=e.target.closest('button[data-l]');if(!b)return;const k=b.dataset.k;if(prio[k]===b.dataset.l)delete prio[k];else prio[k]=b.dataset.l;save();drawB()});drawB();
+$('#reset').addEventListener('click',()=>{prio={};picks=[];save();drawB();drawVal();$('#cmsg').textContent='Board cleared.'});
+$('#copy').addEventListener('click',async()=>{const t=['RRTS Coffee Meet, December 2026: priorities',...LANES.map(l=>l[1]+': '+(ITEMS.filter(k=>prio[k]===l[0]).join('; ')||'none')),'Pilots picked: '+(picks.join('; ')||'none')].join('\n');
+ try{await navigator.clipboard.writeText(t);$('#cmsg').textContent='Summary copied.'}catch(e){$('#cmsg').textContent='Copy was blocked by the browser.'}});
+
+document.querySelectorAll('[data-ic]').forEach(el=>el.innerHTML=ic(el.dataset.ic));
+
+/* presenter notes, nothing internal */
+const NOTES=[
+ ["Herwin opens","Thank Andrew for the time. Frame today as a look at where the platform stands and where it goes next."],
+ ["Harish","Last time we left you with four commitments. Here is where each one stands."],
+ ["Berwin, then Harish","Let the split animation play. Berwin gives the numbers. Harish: since the teams were split, we have met every date we committed to. We would like to keep that rhythm going."],
+ ["Berwin","Walk the before and after flow. Let Andrew react to the speed and RLS changes."],
+ ["Berwin","Read the rings. Be honest about anything still in flight."],
+ ["Herwin","Tap items open as you go. Harish asks: what would you need to see before you switch off the legacy path?"],
+ ["Berwin","Leakage of data and of logic. Ask Andrew which of these he already enforces today."],
+ ["Harish","Invite Andrew to drag the slider himself. Let the date speak."],
+ ["Harish","After April, what does done look like for you: migrated, or trusted?"],
+ ["Herwin, with Harish's questions","When the last report moves, who keeps an eye on Fabric capacity cost? How many models still hold their own version of customer logic?"],
+ ["Harish","Which two would make the biggest difference to your business next year?"],
+ ["Harish","Ask Andrew to place each item. Copy the summary at the end."],
+ ["Herwin closes","Ask for the joint working session. Agree a date before the call ends."]];
+
+/* motion helpers */
+const countUp=el=>{const t=+el.dataset.count,t0=performance.now(),D=1200;
+ const f=n=>{const p=Math.min(1,(n-t0)/D);el.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+document.addEventListener('pointermove',e=>{document.body.style.setProperty('--mx',(e.clientX/innerWidth-.5).toFixed(3));document.body.style.setProperty('--my',(e.clientY/innerHeight-.5).toFixed(3))});
+
+/* navigation */
+const deck=$('#deck'),slides=[...document.querySelectorAll('.slide')];let cur=0;
+$('#chap').innerHTML=slides.map((s,i)=>`<button aria-label="Go to ${esc(s.dataset.t)}" title="${esc(s.dataset.t)}" data-i="${i}"><span></span></button>`).join('');
+const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'})};
+const mark=i=>{cur=i;document.querySelectorAll('#chap button').forEach((b,j)=>{b.className=j===i?'on':j<i?'past':''});
+ $('#cnt').textContent=(i+1)+' / '+slides.length+' · '+slides[i].dataset.t;
+ $('#notes').innerHTML=`<b>${esc(NOTES[i][0])}</b><p>${esc(NOTES[i][1])}</p>`;
+ const s=slides[i];if(s.classList.contains('in'))return;s.classList.add('in');
+ s.querySelectorAll('[data-w]').forEach(el=>el.style.width=el.dataset.w+'%');
+ s.querySelectorAll('.arc').forEach(el=>el.style.strokeDashoffset=el.dataset.o);
+ s.querySelectorAll('[data-count]').forEach(countUp)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6)mark(slides.indexOf(e.target))}),{root:deck,threshold:[.6]});
+slides.forEach(s=>io.observe(s));
+$('#chap').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+$('#prev').addEventListener('click',()=>go(cur-1));$('#next').addEventListener('click',()=>go(cur+1));
+$('#nb').addEventListener('click',()=>$('#notes').classList.toggle('show'));
+document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;
+ if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(cur+1)}
+ else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
+ else if(e.key==='n'||e.key==='N')$('#notes').classList.toggle('show')});
+mark(0);
+}
+</script>
+</body>
+</html>
