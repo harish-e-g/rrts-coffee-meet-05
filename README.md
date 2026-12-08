@@ -6,10 +6,10 @@ Interactive presentation deck for Coffee Meet No. 05 (December 2026) between RRT
 
 ## What it covers
 
-1. What we said last time: the October commitments and their status
+1. What we agreed in October: the two-team model, in place
 2. Since the team split: one pool to two dedicated teams
 3. What users feel today: Direct Lake, tuned reports, row-level security
-4. The estate map: what has moved and what is in flight
+4. The estate map: the platform layer by layer, what is live and what comes next
 5. Till April: ten things that finish the migration properly
 6. One standard for every stored procedure
 7. Why April: the finish-date simulator
@@ -26,9 +26,9 @@ Interactive presentation deck for Coffee Meet No. 05 (December 2026) between RRT
 - The priority board and pilot picks are saved in the presenting browser. Use **Copy the summary** at the end of the meeting.
 - Works on phones, tablets, laptops and large displays.
 
-## Updating the numbers
+## Updating the content
 
-All figures sit in the `DATA` block at the top of the script in `index.html`. A value left as `null` shows an "Awaiting tracker data" chip; nothing is invented.
+Statuses sit in the `DATA` block at the top of the script in `index.html`. The April simulator uses the planning basis of about 25% ad hoc effort.
 
 ## Files
 
